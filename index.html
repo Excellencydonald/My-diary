@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY DIARY</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><h1>MY DIARY</h1><button id="theme">Toggle theme</button></header>
+    <section id="auth">
+      <h2>Your diary space</h2>
+      <p>This starter interface is being prepared. Account security and cloud sync still need testing.</p>
+      <label>Username<input id="username" autocomplete="username"></label>
+      <label>6-digit PIN<input id="pin" type="password" inputmode="numeric" maxlength="6"></label>
+      <button id="demo">Open local demo</button>
+    </section>
+    <section id="diary" hidden>
+      <h2>New entry</h2>
+      <label>Title<input id="title" placeholder="Give your entry a title"></label>
+      <label>Mood<select id="mood"><option>🙂 Good</option><option>😐 Okay</option><option>😔 Low</option><option>🤩 Excited</option></select></label>
+      <label>Your thoughts<textarea id="body" rows="7" placeholder="Write here..."></textarea></label>
+      <button id="save">Save entry on this device</button>
+      <input id="search" placeholder="Search entries">
+      <div id="entries"></div>
+      <p class="notice">Demo mode stores entries only in this browser. It does not sync between phones.</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
