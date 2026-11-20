@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>MY DIARY</title>
+<style>
+:root{color-scheme:dark;--bg:#11101d;--panel:#1d1b30;--panel2:#26233d;--text:#f5f2ff;--muted:#aaa5c2;--accent:#a78bfa;--line:#393550;--good:#73d6a0;--bad:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#11101d,#1b1730);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:25px;letter-spacing:.4px}header p{margin:4px 0;color:var(--muted);font-size:13px}
+main{max-width:1000px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:16px}
+.card{background:rgba(29,27,48,.96);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 35px #0002}
+h2{font-size:17px;margin:0 0 13px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#131225;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}
+textarea{min-height:170px;resize:vertical}button,.filelabel{border:0;border-radius:11px;background:var(--accent);color:#171329;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary,.filelabel{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#542d42;color:#ffe4ec}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
+small,.muted{color:var(--muted)}.status{font-size:13px;margin-top:10px;min-height:20px;color:var(--muted)}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.entry{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px;background:#171629;cursor:pointer}
+.entry strong{display:block}.entry p{margin:6px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.topline{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+@media(max-width:720px){main{grid-template-columns:1fr}header{padding-top:17px}}
+</style>
+</head>
+<body>
+<header><div><h1>MY DIARY</h1><p>Your private diary, stored on this device.</p></div><span class="pill" id="cloudPill">Drive not connected</span></header>
+<main>
+<section class="card">
+<h2 id="formTitle">Write a diary entry</h2>
+<label for="entryTitle">Title</label><input id="entryTitle" maxlength="120" placeholder="Give this memory a title">
+<label for="entryDate">Date</label><input id="entryDate" type="date">
+<label for="entryMood">Mood</label><select id="entryMood"><option>😊 Happy</option><option>😌 Calm</option><option>🥰 Grateful</option><option>😐 Okay</option><option>😔 Sad</option><option>😤 Frustrated</option><option>🤩 Excited</option></select>
+<label for="entryBody">Your thoughts</label><textarea id="entryBody" placeholder="Write what happened today..."></textarea>
+<div class="actions"><button id="saveBtn">Save entry</button><button class="secondary" id="clearBtn">Clear</button></div>
+<div class="status" id="saveStatus" aria-live="polite"></div>
+</section>
+<aside class="card">
+<div class="topline"><h2>Your diary</h2><span class="pill" id="count">0 entries</span></div>
+<input id="search" placeholder="Search entries..." aria-label="Search entries">
+<div id="entries"><p class="muted">Your entries will appear here.</p></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Google account & backup</h2>
+<p class="note">Sign in and connect Drive to keep an encrypted backup in your own Google Drive. Google sign-in does not itself store diary entries.</p>
+<label for="clientId">Google OAuth Web Client ID</label><input id="clientId" placeholder="...apps.googleusercontent.com" autocomplete="off">
+<div class="actions"><button class="secondary" id="googleBtn">Sign in with Google</button><button id="driveBtn">Connect Drive</button></div>
+<div class="status" id="googleStatus" aria-live="polite">Google connection is not configured.</div>
+<label for="backupPass">Backup password</label><input id="backupPass" type="password" minlength="8" placeholder="At least 8 characters">
+<div class="actions"><button id="backupBtn">Back up to Drive</button><button class="secondary" id="restoreBtn">Find & restore</button></div>
+<div class="status" id="driveStatus" aria-live="polite"></div>
+<div class="actions"><button class="secondary" id="exportBtn">Export encrypted file</button><label class="filelabel" for="importFile">Import backup</label><input class="hidden" id="importFile" type="file" accept=".mydiary,application/octet-stream"></div>
+<p class="note">Keep your backup password safe. If you forget it, the encrypted backup cannot be opened. Drive upload needs internet and valid Google permission. This browser-only app cannot guarantee background uploads when closed.</p>
+</aside>
+</main>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+'use strict';
+const DB_NAME='myDiaryLocalDB', STORE='entries', BACKUP_NAME='MY_DIARY_BACKUP.mydiary';
+let db, editingId=null, googleIdToken=null, driveToken=null, driveFileId=null, currentEmail='';
+const $=id=>document.getElementById(id);
+const status=(id,msg,type='')=>{const e=$(id);e.textContent=msg;e.className='status '+type};
+const today=()=>new Date().toISOString().slice(0,10);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('date','date')}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function allEntries(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.date.localeCompare(a.date)||b.updatedAt-a.updatedAt));r.onerror=()=>reject(r.error)})}
+function putEntry(v){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function deleteEntry(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+async function render(){const list=await allEntries(),q=$('search').value.toLowerCase();$('count').textContent=list.length+' entr'+(list.length===1?'y':'ies');const shown=list.filter(x=>(x.title+' '+x.body+' '+x.mood).toLowerCase().includes(q));$('entries').innerHTML='';if(!shown.length){$('entries').innerHTML='<p class="muted">No matching entries yet.</p>';return}shown.forEach(x=>{const el=document.createElement('article');el.className='entry';const t=document.createElement('strong');t.textContent=(x.mood||'')+' '+(x.title||'Untitled');const d=document.createElement('small');d.textContent=x.date;const p=document.createElement('p');p.textContent=x.body.slice(0,180)+(x.body.length>180?'…':'');el.append(t,d,p);el.addEventListener('click',()=>loadEntry(x));$('entries').append(el)})}
+function loadEntry(x){editingId=x.id;$('entryTitle').value=x.title;$('entryDate').value=x.date;$('entryMood').value=x.mood;$('entryBody').value=x.body;$('formTitle').textContent='Edit diary entry';$('saveBtn').textContent='Update entry';status('saveStatus','Editing selected entry.')}
+function clearForm(){editingId=null;$('entryTitle').value='';$('entryDate').value=today();$('entryMood').selectedIndex=0;$('entryBody').value='';$('formTitle').textContent='Write a diary entry';$('saveBtn').textContent='Save entry';status('saveStatus','')}
+async function save(){const title=$('entryTitle').value.trim(),body=$('entryBody').value.trim();if(!title&&!body){status('saveStatus','Write a title or some thoughts first.','bad');return}const item={id:editingId||crypto.randomUUID(),title,date:$('entryDate').value||today(),mood:$('entryMood').value,body,updatedAt:Date.now()};try{await putEntry(item);clearForm();await render();status('saveStatus','Saved on this device.','good');if(driveToken&&$('backupPass').value.length>=8){status('driveStatus','Preparing encrypted Drive backup…');try{await uploadBackup();status('driveStatus','Saved locally and backed up to Google Drive.','good')}catch(e){status('driveStatus','Saved locally, but Drive backup failed: '+e.message,'bad')}}else if(driveToken){status('driveStatus','Saved locally. Enter your backup password to enable Drive backup.','bad')}else{status('driveStatus','Saved locally. Connect Google Drive to enable cloud backup.')}}catch(e){status('saveStatus','Could not save: '+e.message,'bad')}}
+async function makeBackup(){const entries=await allEntries();return {format:'MY_DIARY_BACKUP',version:1,createdAt:new Date().toISOString(),entries}}
+async function encryptBackup(){const pass=$('backupPass').value;if(pass.length<8)throw Error('Use a backup password of at least 8 characters.');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const keyMaterial=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},keyMaterial,{name:'AES-GCM',length:256},false,['encrypt']);const plain=new TextEncoder().encode(JSON.stringify(await makeBackup()));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);const pack={format:'MY_DIARY_ENCRYPTED',version:1,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(cipher))};return new Blob([JSON.stringify(pack)],{type:'application/octet-stream'})}
+async function decryptBackup(blob){const pass=$('backupPass').value;if(pass.length<8)throw Error('Enter the backup password (at least 8 characters).');const pack=JSON.parse(await blob.text());if(pack.format!=='MY_DIARY_ENCRYPTED')throw Error('This is not a MY DIARY encrypted backup.');const salt=unb64(pack.salt),iv=unb64(pack.iv),data=unb64(pack.data);const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);const obj=JSON.parse(new TextDecoder().decode(raw));if(obj.format!=='MY_DIARY_BACKUP'||!Array.isArray(obj.entries))throw Error('Backup contents are invalid.');return obj}
+function b64(a){let s='';a.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function clientId(){return $('clientId').value.trim()}
+function decodeJwt(token){try{return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch{return null}}
+function initGoogle(){if(!clientId().endsWith('.apps.googleusercontent.com'))throw Error('Enter a valid Google OAuth Web Client ID first.');if(!window.google?.accounts?.id)throw Error('Google sign-in library is still loading. Wait a moment and try again.');google.accounts.id.initialize({client_id:clientId(),callback:r=>{googleIdToken=r.credential;const info=decodeJwt(r.credential);currentEmail=info?.email||'';status('googleStatus','Signed in as '+(currentEmail||'Google user')+'. Connect Drive separately to allow backups.','good')}});google.accounts.id.prompt()}
+function connectDrive(){if(!clientId().endsWith('.apps.googleusercontent.com'))throw Error('Enter your Google OAuth Web Client ID first.');if(!window.google?.accounts?.oauth2)throw Error('Google authorisation library is still loading.');const tc=google.accounts.oauth2.initTokenClient({client_id:clientId(),scope:'https://www.googleapis.com/auth/drive.file',callback:r=>{if(r.error){status('googleStatus','Drive permission failed: '+r.error,'bad');return}driveToken=r.access_token;$('cloudPill').textContent='Drive connected';status('googleStatus','Google Drive connected. You can now back up your diary.','good')}});tc.requestAccessToken({prompt:'consent'})}
+async function driveRequest(url,opts={}){const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+driveToken,...(opts.headers||{})}});if(!r.ok)throw Error('Google Drive returned '+r.status+': '+(await r.text()).slice(0,250));return r.status===204?null:r.json()}
+async function findDriveBackup(){const q=encodeURIComponent("name='"+BACKUP_NAME+"' and trashed=false");const r=await driveRequest('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name,modifiedTime)&pageSize=10');return r.files?.sort((a,b)=>b.modifiedTime.localeCompare(a.modifiedTime))[0]||null}
+async function uploadBackup(){if(!driveToken)throw Error('Connect Google Drive first.');const blob=await encryptBackup();const existing=await findDriveBackup();const metadata={name:BACKUP_NAME,mimeType:'application/octet-stream',description:'Encrypted MY DIARY backup'};const boundary='mydiary_'+crypto.randomUUID();const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/octet-stream\r\n\r\n',blob,'\r\n--'+boundary+'--'],{type:'multipart/related; boundary='+boundary});const url=existing?'https://www.googleapis.com/upload/drive/v3/files/'+existing.id+'?uploadType=multipart&fields=id,name,modifiedTime':'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime';const result=await driveRequest(url,{method:existing?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});driveFileId=result.id}
+async function restoreDrive(){if(!driveToken)throw Error('Connect Google Drive first.');const f=await findDriveBackup();if(!f)throw Error('No MY DIARY backup was found in this Google account.');const r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media',{headers:{Authorization:'Bearer '+driveToken}});if(!r.ok)throw Error('Could not download backup ('+r.status+').');const obj=await decryptBackup(await r.blob());if(!confirm('Restore '+obj.entries.length+' entries? Existing entries with the same IDs will be replaced; other local entries will remain.'))return;for(const item of obj.entries)await putEntry(item);await render();status('driveStatus','Restored '+obj.entries.length+' entries from Drive.','good')}
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$('saveBtn').onclick=save;$('clearBtn').onclick=clearForm;$('search').oninput=render;
+$('googleBtn').onclick=()=>{try{initGoogle()}catch(e){status('googleStatus',e.message,'bad')}};
+$('driveBtn').onclick=()=>{try{connectDrive()}catch(e){status('googleStatus',e.message,'bad')}};
+$('backupBtn').onclick=async()=>{try{status('driveStatus','Encrypting and uploading…');await uploadBackup();status('driveStatus','Encrypted backup uploaded successfully.','good')}catch(e){status('driveStatus',e.message,'bad')}};
+$('restoreBtn').onclick=async()=>{try{status('driveStatus','Searching Google Drive…');await restoreDrive()}catch(e){status('driveStatus',e.message,'bad')}};
+$('exportBtn').onclick=async()=>{try{download(await encryptBackup(),BACKUP_NAME)}catch(e){status('driveStatus',e.message,'bad')}};
+$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const obj=await decryptBackup(f);if(!confirm('Import '+obj.entries.length+' entries?'))return;for(const x of obj.entries)await putEntry(x);await render();status('driveStatus','Backup imported successfully.','good')}catch(err){status('driveStatus','Import failed: '+err.message,'bad')}e.target.value=''};
+(async()=>{try{if(!window.indexedDB||!crypto.subtle)throw Error('This browser needs IndexedDB and secure Web Crypto support. Open the hosted HTTPS version.');db=await openDB();$('entryDate').value=today();await render();status('saveStatus','Ready. Entries are stored locally on this device.','good')}catch(e){status('saveStatus',e.message,'bad')}})();
+</script>
+</body></html>
