@@ -1,295 +1,1148 @@
 <!doctype html>
 <html lang="en">
 <head>
- <meta name="google-site-verification" content="DxuvJiEa9ffw0I2jLkmFiHiiakzRQLj8ayI-1AMg4UM" />
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="DxuvJiEa9ffw0I2jLkmFiHiiakzRQLj8ayI-1AMg4UM">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b8862d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MY DIARY">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="manifest" href="/manifest.json">
 <title>MY DIARY</title>
+
 <style>
 :root{--bg:#17120d;--panel:rgba(30,22,13,.94);--panel2:#3a2a17;--text:#fff8e9;--muted:#d8c6a5;--accent:#d5a33b;--line:#b88a36;--good:#8de0a9;--bad:#ff9292;--paper:#fff5df;--ink:#302313;--font:Georgia,serif;--size:18px;--spacing:1.55}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(180deg,rgba(25,16,5,.22),rgba(20,13,5,.88)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover fixed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(180deg,rgba(25,16,5,.22),rgba(20,13,5,.88)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover fixed}
 header{max-width:1100px;margin:auto;padding:22px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:13px}.brandIcon{font-size:44px;filter:drop-shadow(0 4px 10px #f9c75c88)}h1{font: bold 30px Georgia,serif;letter-spacing:2px;margin:0;color:#f6d58b;text-shadow:0 2px 12px #000}header p{margin:4px 0;color:#f4dfb2;font-style:italic}
+.brand{display:flex;align-items:center;gap:13px}.brandIcon{font-size:44px;filter:drop-shadow(0 4px 10px #f9c75c88)}
+h1{font:bold 30px Georgia,serif;letter-spacing:2px;margin:0;color:#f6d58b;text-shadow:0 2px 12px #000}
+header p{margin:4px 0;color:#f4dfb2;font-style:italic}
 #installAppBtn{white-space:nowrap}#installAppBtn:disabled{opacity:.7;cursor:default}
-.page{max-width:1100px;margin:auto;padding:8px 16px 42px}.page.hidden{display:none!important}.nav{max-width:1100px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap}.nav button{flex:1;min-width:110px}.featureGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.featureCard{background:#241b11cc;border:1px solid #c49a4d88;border-radius:14px;padding:13px;margin:8px 0}.featureCard h3{margin:0 0 8px}.entryActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.entryActions button{padding:8px 10px}.photoPreview{max-width:100%;max-height:220px;border-radius:12px;margin-top:8px}.locked{position:fixed;inset:0;z-index:99;background:#100c08f5;display:grid;place-items:center;padding:20px}.locked .card{width:min(420px,100%)}main{max-width:1100px;margin:auto;padding:8px 16px 42px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:16px}
+.page{max-width:1100px;margin:auto;padding:8px 16px 42px}.page.hidden{display:none!important}
+.nav{max-width:1100px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.nav button{flex:1;min-width:110px}
+.featureGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.featureCard{background:#241b11cc;border:1px solid #c49a4d88;border-radius:14px;padding:13px;margin:8px 0}
+.featureCard h3{margin:0 0 8px}
+.entryActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.entryActions button{padding:8px 10px}
+.photoPreview{max-width:100%;max-height:220px;border-radius:12px;margin-top:8px}
+.locked{position:fixed;inset:0;z-index:99;background:#100c08f5;display:grid;place-items:center;padding:20px}
+.locked .card{width:min(420px,100%)}
+main{max-width:1100px;margin:auto;padding:8px 16px 42px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:16px}
 .card{background:var(--panel);border:1px solid #d9b45d88;border-radius:23px;padding:18px;box-shadow:0 15px 45px #07051d99;backdrop-filter:blur(13px)}
-h2{font-size:18px;margin:0 0 13px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+h2{font-size:18px;margin:0 0 13px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
 input,textarea,select{width:100%;border:1px solid #c49a4d88;background:#241b11;color:var(--text);border-radius:12px;padding:12px;font:inherit;outline:none}
 textarea{min-height:220px;resize:vertical;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--size);line-height:var(--spacing)}
 button,.filelabel{border:1px solid transparent;border-radius:13px;background:linear-gradient(135deg,#e6bd62,#9a681b);color:white;padding:12px 15px;font-weight:750;font-size:14px;cursor:pointer;box-shadow:0 5px 15px #9a681b55}
-button.secondary,.filelabel{background:#3b2a16;color:#fff6e5;border:1px solid #c49a4d}button.danger{background:#542d42;color:#ffe4ec}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button,.actions .filelabel{flex:1;text-align:center}
-small,.muted{color:var(--muted)}.status{font-size:13px;margin-top:10px;min-height:20px;color:var(--muted)}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary,.filelabel{background:#3b2a16;color:#fff6e5;border:1px solid #c49a4d}
+button.danger{background:#542d42;color:#ffe4ec}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.actions button,.actions .filelabel{flex:1;text-align:center}
+small,.muted{color:var(--muted)}
+.status{font-size:13px;margin-top:10px;min-height:20px;color:var(--muted)}
+.status.good{color:var(--good)}.status.bad{color:var(--bad)}
 .entry{padding:12px;border:1px solid #c49a4d88;border-radius:13px;margin-top:9px;background:#241b11cc;cursor:pointer}
 .entry strong{display:block}.entry p{margin:6px 0 0;color:#e8d9bc;white-space:pre-wrap;overflow-wrap:anywhere}
-.topline{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{font-size:11px;padding:5px 9px;border:1px solid #c49a4d88;border-radius:99px;color:#f4dfb2}
-.note{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
-.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.toolbar button{min-width:42px;padding:9px 12px}.settings{border:1px solid #c49a4d66;border-radius:15px;padding:12px;margin-top:13px;background:#241b1188}.settingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settingsGrid label{margin-top:5px}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #fff8;cursor:pointer}.themeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.themeChoice{min-height:76px;border:2px solid #ffffff55;border-radius:13px;padding:10px;text-align:left;display:flex;align-items:end;justify-content:space-between;font-weight:700}.themeChoice span{font-size:12px;text-shadow:0 1px 4px #000}.hero{max-width:1100px;margin:0 auto 14px;padding:20px 18px 22px;text-align:center}.heroTitle{font:italic 18px Georgia,serif;color:#f8dfa5;text-shadow:0 2px 8px #000}.hero p{margin:4px;color:#fff}.ornament{font-size:28px;color:#f2cc75}
+.topline{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pill{font-size:11px;padding:5px 9px;border:1px solid #c49a4d88;border-radius:99px;color:#f4dfb2}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.toolbar button{min-width:42px;padding:9px 12px}
+.settings{border:1px solid #c49a4d66;border-radius:15px;padding:12px;margin-top:13px;background:#241b1188}
+.settingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.settingsGrid label{margin-top:5px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #fff8;cursor:pointer}
+.themeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.themeChoice{min-height:76px;border:2px solid #ffffff55;border-radius:13px;padding:10px;text-align:left;display:flex;align-items:end;justify-content:space-between;font-weight:700}
+.themeChoice span{font-size:12px;text-shadow:0 1px 4px #000}
+.hero{max-width:1100px;margin:0 auto 14px;padding:20px 18px 22px;text-align:center}
+.heroTitle{font:italic 18px Georgia,serif;color:#f8dfa5;text-shadow:0 2px 8px #000}
+.hero p{margin:4px;color:#fff}.ornament{font-size:28px;color:#f2cc75}
 hr{border:0;border-top:1px solid #b99aff55;margin:18px 0}
-@media(max-width:720px){main{grid-template-columns:1fr}header{padding-top:15px}.hero{padding-top:10px}.settingsGrid{grid-template-columns:1fr}}
-
 .authGate{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#100c07f5,#241807f7);display:grid;place-items:center;padding:16px;overflow:auto}
 .authCard{width:min(480px,100%);max-height:94vh;overflow:auto;background:#21180f;border:1px solid #d5a33b;border-radius:22px;padding:22px;box-shadow:0 20px 70px #000b}
-.authCard h2{color:#f6d58b;font: bold 24px Georgia,serif}.authCard .note{margin-top:10px}.authCard .actions button{min-width:120px}.authChoice{display:flex;gap:12px;flex-wrap:wrap}.authChoice label{display:flex;align-items:center;gap:6px}.authChoice input{width:auto}
-.authGate input,.authGate select{margin-bottom:6px}.authQuestion{padding:10px;border:1px solid #b88a3666;border-radius:12px;margin:9px 0;background:#2a1e12}
-
+.authCard h2{color:#f6d58b;font:bold 24px Georgia,serif}
+.authCard .note{margin-top:10px}
+.authCard .actions button{min-width:120px}
+.authChoice{display:flex;gap:12px;flex-wrap:wrap}
+.authChoice label{display:flex;align-items:center;gap:6px}
+.authChoice input{width:auto}
+.authGate input,.authGate select{margin-bottom:6px}
+.authQuestion{padding:10px;border:1px solid #b88a3666;border-radius:12px;margin:9px 0;background:#2a1e12}
+#privacyOverlay{position:fixed;inset:0;z-index:300;background:#0d0a07f2;display:none;place-items:center;padding:24px;text-align:center;cursor:pointer}
+#privacyOverlay.visible{display:grid}
+#privacyOverlay .card{max-width:360px;pointer-events:none}
+#privacyOverlay h2{color:#f6d58b;margin-bottom:8px}
+#privacyOverlay p{color:#d8c6a5;margin:0}
+.voiceControls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.voiceControls button{flex:1;min-width:90px}
+.ttsRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){main{grid-template-columns:1fr}header{padding-top:15px}.hero{padding-top:10px}.settingsGrid{grid-template-columns:1fr}}
+@media(max-width:520px){.ttsRow{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <div id="authGate" class="authGate">
  <div class="authCard">
-  <div style="text-align:center;font-size:36px">📖</div><h2 style="text-align:center;margin-bottom:5px">MY DIARY</h2><p class="note" style="text-align:center">Your memories, protected by your account.</p>
+  <div style="text-align:center;font-size:36px">📖</div>
+  <h2 style="text-align:center;margin-bottom:5px">MY DIARY</h2>
+  <p class="note" style="text-align:center">Your memories, protected by your account.</p>
+
   <div id="authWelcome">
    <div class="actions"><button id="showRegister">Create account</button><button class="secondary" id="showLogin">Log in</button></div>
    <p class="note">Create an account on this device before using MY DIARY.</p>
   </div>
+
   <form id="registerForm" class="hidden">
-   <h2>Create your account</h2><label for="regUser">Username</label><input id="regUser" minlength="3" maxlength="24" autocomplete="username" required placeholder="Choose a username">
-   <label>Choose your login method</label><div class="authChoice"><label><input type="radio" name="loginMethod" value="password" checked> Password</label><label><input type="radio" name="loginMethod" value="pin"> PIN</label></div>
-   <div id="regPasswordFields"><label for="regPassword">Create password</label><input id="regPassword" type="password" minlength="8" autocomplete="new-password"><label for="regPassword2">Confirm password</label><input id="regPassword2" type="password" minlength="8" autocomplete="new-password"></div>
-   <div id="regPinFields" class="hidden"><label for="regPin">Create PIN (4–12 digits)</label><input id="regPin" type="password" inputmode="numeric" maxlength="12"><label for="regPin2">Confirm PIN</label><input id="regPin2" type="password" inputmode="numeric" maxlength="12"></div>
-   <hr><h2>Account recovery</h2><p class="note">Choose 3 different questions. Your answers will be needed if you forget your password or PIN.</p>
-   <div id="regQuestions"></div><button type="submit" style="width:100%;margin-top:12px">Create account</button><button type="button" class="secondary" id="cancelRegister" style="width:100%;margin-top:8px">Back</button><div id="regStatus" class="status"></div>
+   <h2>Create your account</h2>
+   <label for="regUser">Username</label>
+   <input id="regUser" minlength="3" maxlength="24" autocomplete="username" required placeholder="Choose a username">
+   <label>Choose your login method</label>
+   <div class="authChoice">
+    <label><input type="radio" name="loginMethod" value="password" checked> Password</label>
+    <label><input type="radio" name="loginMethod" value="pin"> PIN</label>
+   </div>
+   <div id="regPasswordFields">
+    <label for="regPassword">Create password</label>
+    <input id="regPassword" type="password" minlength="8" autocomplete="new-password">
+    <label for="regPassword2">Confirm password</label>
+    <input id="regPassword2" type="password" minlength="8" autocomplete="new-password">
+   </div>
+   <div id="regPinFields" class="hidden">
+    <label for="regPin">Create PIN (4–12 digits)</label>
+    <input id="regPin" type="password" inputmode="numeric" maxlength="12">
+    <label for="regPin2">Confirm PIN</label>
+    <input id="regPin2" type="password" inputmode="numeric" maxlength="12">
+   </div>
+   <hr>
+   <h2>Account recovery</h2>
+   <p class="note">Choose 3 different questions. Your answers will be needed if you forget your password or PIN.</p>
+   <div id="regQuestions"></div>
+   <button type="submit" style="width:100%;margin-top:12px">Create account</button>
+   <button type="button" class="secondary" id="cancelRegister" style="width:100%;margin-top:8px">Back</button>
+   <div id="regStatus" class="status"></div>
   </form>
-  <form id="loginForm" class="hidden"><h2>Log in</h2><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required><label for="loginSecret">Password or PIN</label><input id="loginSecret" type="password" autocomplete="current-password" required><button type="submit" style="width:100%;margin-top:12px">Log in</button><button type="button" class="secondary" id="forgotOpen" style="width:100%;margin-top:8px">Forgot password / PIN?</button><button type="button" class="secondary" id="loginCreateAccount" style="width:100%;margin-top:8px">Create an account instead</button><button type="button" class="secondary" id="cancelLogin" style="width:100%;margin-top:8px">Back</button><div id="loginStatus" class="status"></div></form>
-  <form id="forgotForm" class="hidden"><h2>Recover account</h2><label for="forgotUser">Username</label><input id="forgotUser" required><div id="forgotQuestions"></div><label for="newCredential">Create new password or PIN</label><input id="newCredential" type="password" required autocomplete="new-password"><label for="newCredential2">Confirm new password or PIN</label><input id="newCredential2" type="password" required autocomplete="new-password"><button type="submit" style="width:100%;margin-top:12px">Verify answers & reset</button><button type="button" class="secondary" id="cancelForgot" style="width:100%;margin-top:8px">Back to login</button><div id="forgotStatus" class="status"></div></form>
+
+  <form id="loginForm" class="hidden">
+   <h2>Log in</h2>
+   <label for="loginUser">Username</label>
+   <input id="loginUser" autocomplete="username" required>
+   <label for="loginSecret">Password or PIN</label>
+   <input id="loginSecret" type="password" autocomplete="current-password" required>
+   <button type="submit" style="width:100%;margin-top:12px">Log in</button>
+   <button type="button" class="secondary" id="forgotOpen" style="width:100%;margin-top:8px">Forgot password / PIN?</button>
+   <button type="button" class="secondary" id="loginCreateAccount" style="width:100%;margin-top:8px">Create an account instead</button>
+   <button type="button" class="secondary" id="cancelLogin" style="width:100%;margin-top:8px">Back</button>
+   <div id="loginStatus" class="status"></div>
+  </form>
+
+  <form id="forgotForm" class="hidden">
+   <h2>Recover account</h2>
+   <label for="forgotUser">Username</label>
+   <input id="forgotUser" required>
+   <div id="forgotQuestions"></div>
+   <label for="newCredential">Create new password or PIN</label>
+   <input id="newCredential" type="password" required autocomplete="new-password">
+   <label for="newCredential2">Confirm new password or PIN</label>
+   <input id="newCredential2" type="password" required autocomplete="new-password">
+   <button type="submit" style="width:100%;margin-top:12px">Verify answers & reset</button>
+   <button type="button" class="secondary" id="cancelForgot" style="width:100%;margin-top:8px">Back to login</button>
+   <div id="forgotStatus" class="status"></div>
+  </form>
  </div>
 </div>
-<header><div class="brand"><div class="brandIcon">📖</div><div><h1>MY DIARY</h1><p>Write · Reflect · Keep Memories</p></div></div><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="pill">Saved on this device</span><button class="secondary" id="installAppBtn" type="button">📲 Install MY DIARY</button></div></header>
-<nav class="nav" aria-label="Main navigation"><button data-page="homePage">🏠 Diary</button><button data-page="calendarPage" class="secondary">📅 Calendar</button><button data-page="settingsPage" class="secondary">⚙️ Settings</button><button data-page="accountPage" class="secondary">📦 Backup & Transfer</button><button data-page="privacyPage" class="secondary">🔒 Privacy & Policy</button><button data-page="morePage" class="secondary">＋ More</button></nav>
-<section class="hero"><div class="ornament">✦ ✿ ✦</div><div class="heroTitle">Your life. Your memories. Your diary.</div><p>A little place to keep the moments that matter.</p></section>
+
+<div id="privacyOverlay" role="dialog" aria-label="Privacy screen">
+ <div class="card">
+  <div style="font-size:42px;margin-bottom:8px">🔒</div>
+  <h2>MY DIARY is private</h2>
+  <p>Tap anywhere to continue reading your diary.</p>
+  <p class="note" style="margin-top:12px">This overlay hides content while the app is in the background. It does not prevent operating-system screenshots or screen recording.</p>
+ </div>
+</div>
+
+<header>
+ <div class="brand">
+  <div class="brandIcon">📖</div>
+  <div><h1>MY DIARY</h1><p>Write · Reflect · Keep Memories</p></div>
+ </div>
+ <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+  <span class="pill">Saved on this device</span>
+  <button class="secondary" id="installAppBtn" type="button">📲 Install MY DIARY</button>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Main navigation">
+ <button data-page="homePage">🏠 Diary</button>
+ <button data-page="calendarPage" class="secondary">📅 Calendar</button>
+ <button data-page="settingsPage" class="secondary">⚙️ Settings</button>
+ <button data-page="accountPage" class="secondary">📦 Backup & Transfer</button>
+ <button data-page="privacyPage" class="secondary">🔒 Privacy & Policy</button>
+ <button data-page="morePage" class="secondary">＋ More</button>
+</nav>
+
+<section class="hero">
+ <div class="ornament">✦ ✿ ✦</div>
+ <div class="heroTitle">Your life. Your memories. Your diary.</div>
+ <p>A little place to keep the moments that matter.</p>
+</section>
+
 <section id="homePage" class="page">
 <main>
 <section class="card">
 <h2 id="formTitle">✍️ My Day — Write a diary entry</h2>
-<label for="entryTitle">Title</label><input id="entryTitle" maxlength="120" placeholder="Give this memory a title">
-<label for="entryDate">Date</label><input id="entryDate" type="date">
-<label for="entryMood">Mood</label><select id="entryMood"><option>😊 Happy</option><option>😌 Calm</option><option>🥰 Grateful</option><option>😐 Okay</option><option>😔 Sad</option><option>😤 Frustrated</option><option>🤩 Excited</option></select>
-<label for="entryPhoto">Attach a photo (optional)</label><input id="entryPhoto" type="file" accept="image/*">
-<label for="entryBody">Your thoughts</label><textarea id="entryBody" placeholder="Write your thoughts here..."></textarea>
-<div class="settings" id="voiceTools">
-<h2>🎙️ Voice diary</h2>
-<p class="note">Record an audio memory or speak to add words to your diary. Recordings stay on this device and are included in encrypted backups.</p>
-<div class="actions"><button type="button" id="startRecordingBtn">● Start recording</button><button type="button" class="secondary" id="stopRecordingBtn" disabled>■ Stop recording</button></div>
-<div id="recordingStatus" class="status" aria-live="polite">Ready to record.</div>
-<audio id="voicePlayback" class="hidden" controls style="width:100%;margin-top:8px"></audio>
-<div class="actions"><button type="button" class="secondary" id="removeVoiceBtn">Remove recording</button></div>
-<hr>
-<label for="speechLanguage">Speech recognition language</label>
-<select id="speechLanguage"><option value="en-NG">English (Nigeria)</option><option value="en-US" selected>English (US)</option><option value="en-GB">English (UK)</option><option value="yo-NG">Yoruba</option><option value="ha-NG">Hausa</option><option value="ig-NG">Igbo</option></select>
-<button type="button" id="speakToWriteBtn" class="secondary" style="width:100%;margin-top:8px">🎤 Speak to write</button>
-<p class="note">Speech-to-text depends on browser and language support and may need an internet connection. Check and edit the words before saving.</p>
-<div id="speechStatus" class="status" aria-live="polite"></div>
-</div>
-<div class="toolbar" aria-label="Writing format"><button class="secondary" id="boldBtn" type="button"><b>B</b></button><button class="secondary" id="italicBtn" type="button"><i>I</i></button><button class="secondary" id="underlineBtn" type="button"><u>U</u></button><button class="secondary" id="clearFormatBtn" type="button">Aa</button></div>
-<button class="secondary settingsToggle" id="settingsToggle" type="button" aria-expanded="false">⚙️ Writing & appearance settings</button>
-<div class="settings hidden" id="settingsPanel">
-<h2>✧ Writing & appearance</h2>
-<div class="settingsGrid">
-<div><label for="fontChoice">Choose font</label><select id="fontChoice"><option value="Georgia,serif">Elegant</option><option value="system-ui,sans-serif">Modern</option><option value="'Comic Sans MS',cursive">Handwriting</option><option value="'Courier New',monospace">Typewriter</option><option value="Palatino,serif">Classic</option><option value="cursive">Script</option></select></div>
-<div><label for="fontSize">Text size</label><select id="fontSize"><option>14</option><option>16</option><option selected>18</option><option>20</option><option>22</option><option>26</option><option>30</option></select></div>
-<div><label for="lineSpacing">Line spacing</label><select id="lineSpacing"><option value="1.2">Compact</option><option value="1.55" selected>Normal</option><option value="1.9">Relaxed</option><option value="2.2">Wide</option></select></div>
-<div><label for="textColor">Text colour</label><input id="textColor" type="color" value="#24133f"></div>
-</div>
-<label>Writing background</label><div class="swatches" id="paperSwatches"><button class="swatch" type="button" data-color="#f5edff" style="background:#f5edff" aria-label="Lavender paper"></button><button class="swatch" type="button" data-color="#fff0d8" style="background:#fff0d8" aria-label="Cream paper"></button><button class="swatch" type="button" data-color="#e6f5e9" style="background:#e6f5e9" aria-label="Green paper"></button><button class="swatch" type="button" data-color="#ffe7f0" style="background:#ffe7f0" aria-label="Pink paper"></button><button class="swatch" type="button" data-color="#24213c" style="background:#24213c" aria-label="Dark paper"></button></div>
-<label>Choose app theme</label><div class="themeGrid" id="themeGrid">
-<button class="themeChoice" type="button" data-theme="gold" style="background:linear-gradient(135deg,#17120d,#b8862d)"><span>✨ Dark Gold</span></button>
-<button class="themeChoice" type="button" data-theme="pink" style="background:linear-gradient(135deg,#ff8ab8,#7d174e)"><span>🌹 Rose Pink</span></button>
-<button class="themeChoice" type="button" data-theme="green" style="background:linear-gradient(135deg,#146b38,#08291d)"><span>🌿 Forest Green</span></button>
+<label for="entryTitle">Title</label>
+<input id="entryTitle" maxlength="120" placeholder="Give this memory a title">
+<label for="entryDate">Date</label>
+<input id="entryDate" type="date">
+<label for="entryMood">Mood</label>
+<select id="entryMood">
+ <option>😊 Happy</option><option>😌 Calm</option><option>🥰 Grateful</option>
+ <option>😐 Okay</option><option>😔 Sad</option><option>😤 Frustrated</option><option>🤩 Excited</option>
+</select>
+<label for="entryPhoto">Attach a photo (optional)</label>
+<input id="entryPhoto" type="file" accept="image/*">
+<label for="entryBody">Your thoughts</label>
+<textarea id="entryBody" placeholder="Write your thoughts here..."></textarea>
 
-<button class="themeChoice" type="button" data-theme="sunset" style="background:linear-gradient(135deg,#ff9c46,#8d285b)"><span>🌅 Sunset Glow</span></button>
-<button class="themeChoice" type="button" data-theme="lavender" style="background:linear-gradient(135deg,#8055b8,#29145e)"><span>💜 Lavender Dream</span></button>
-<button class="themeChoice" type="button" data-theme="roseGold" style="background:linear-gradient(135deg,#3d2026,#bd806e)"><span>🌸 Rose Gold</span></button>
-<button class="themeChoice" type="button" data-theme="white" style="background:linear-gradient(135deg,#fff,#c9d0dd);color:#24213c"><span>🤍 Minimal White</span></button>
+<div class="settings" id="ttsTools">
+ <h2>🔊 Read entry aloud</h2>
+ <p class="note">Hear your diary entry spoken by your device. Voices and quality depend on your browser and operating system.</p>
+ <div class="ttsRow">
+  <div><label for="ttsVoice">Voice</label><select id="ttsVoice"><option value="">Loading voices…</option></select></div>
+  <div><label for="ttsRate">Speed</label>
+   <select id="ttsRate">
+    <option value="0.7">Slow (0.7×)</option><option value="0.9">Relaxed (0.9×)</option>
+    <option value="1" selected>Normal (1×)</option><option value="1.2">Faster (1.2×)</option><option value="1.5">Quick (1.5×)</option>
+   </select>
+  </div>
+ </div>
+ <div class="voiceControls">
+  <button type="button" id="ttsPlayBtn">▶ Play</button>
+  <button type="button" class="secondary" id="ttsPauseBtn" disabled>⏸ Pause</button>
+  <button type="button" class="secondary" id="ttsResumeBtn" disabled>⏯ Resume</button>
+  <button type="button" class="secondary" id="ttsStopBtn" disabled>■ Stop</button>
+ </div>
+ <div id="ttsStatus" class="status" aria-live="polite"></div>
 </div>
-<p class="note">Your font, text size, writing colour and theme are saved on this device.</p>
+
+<div class="settings" id="voiceTools">
+ <h2>🎙️ Voice diary</h2>
+ <p class="note">Record an audio memory or speak to add words to your diary. Recordings stay on this device and are included in encrypted backups.</p>
+ <div class="actions">
+  <button type="button" id="startRecordingBtn">● Start recording</button>
+  <button type="button" class="secondary" id="stopRecordingBtn" disabled>■ Stop recording</button>
+ </div>
+ <div id="recordingStatus" class="status" aria-live="polite">Ready to record.</div>
+ <audio id="voicePlayback" class="hidden" controls style="width:100%;margin-top:8px"></audio>
+ <div class="actions"><button type="button" class="secondary" id="removeVoiceBtn">Remove recording</button></div>
+ <hr>
+ <label for="speechLanguage">Speech recognition language</label>
+ <select id="speechLanguage">
+  <option value="en-NG">English (Nigeria)</option><option value="en-US" selected>English (US)</option>
+  <option value="en-GB">English (UK)</option><option value="yo-NG">Yoruba (Nigeria)</option>
+  <option value="ha-NG">Hausa (Nigeria)</option><option value="ig-NG">Igbo (Nigeria)</option>
+ </select>
+ <div class="actions" style="margin-top:8px">
+  <button type="button" id="speakToWriteBtn" class="secondary">🎤 Start voice typing</button>
+  <button type="button" id="stopSpeechBtn" class="secondary" disabled>■ Stop listening</button>
+ </div>
+ <p class="note">Speech-to-text depends on browser and language support and may need an internet connection. Words are inserted at the cursor. Always check and edit before saving.</p>
+ <div id="speechStatus" class="status" aria-live="polite"></div>
 </div>
+
+<div class="toolbar" aria-label="Writing format">
+ <button class="secondary" id="boldBtn" type="button"><b>B</b></button>
+ <button class="secondary" id="italicBtn" type="button"><i>I</i></button>
+ <button class="secondary" id="underlineBtn" type="button"><u>U</u></button>
+ <button class="secondary" id="clearFormatBtn" type="button">Aa</button>
+</div>
+<button class="secondary settingsToggle" id="settingsToggle" type="button" aria-expanded="false">⚙️ Writing & appearance settings</button>
+
+<div class="settings hidden" id="settingsPanel">
+ <h2>✧ Writing & appearance</h2>
+ <div class="settingsGrid">
+  <div><label for="fontChoice">Choose font</label><select id="fontChoice">
+   <option value="Georgia,serif">Elegant</option><option value="system-ui,sans-serif">Modern</option>
+   <option value="'Comic Sans MS',cursive">Handwriting</option><option value="'Courier New',monospace">Typewriter</option>
+   <option value="Palatino,serif">Classic</option><option value="cursive">Script</option>
+  </select></div>
+  <div><label for="fontSize">Text size</label><select id="fontSize">
+   <option>14</option><option>16</option><option selected>18</option><option>20</option><option>22</option><option>26</option><option>30</option>
+  </select></div>
+  <div><label for="lineSpacing">Line spacing</label><select id="lineSpacing">
+   <option value="1.2">Compact</option><option value="1.55" selected>Normal</option><option value="1.9">Relaxed</option><option value="2.2">Wide</option>
+  </select></div>
+  <div><label for="textColor">Text colour</label><input id="textColor" type="color" value="#24133f"></div>
+ </div>
+ <label>Writing background</label>
+ <div class="swatches" id="paperSwatches">
+  <button class="swatch" type="button" data-color="#f5edff" style="background:#f5edff" aria-label="Lavender paper"></button>
+  <button class="swatch" type="button" data-color="#fff0d8" style="background:#fff0d8" aria-label="Cream paper"></button>
+  <button class="swatch" type="button" data-color="#e6f5e9" style="background:#e6f5e9" aria-label="Green paper"></button>
+  <button class="swatch" type="button" data-color="#ffe7f0" style="background:#ffe7f0" aria-label="Pink paper"></button>
+  <button class="swatch" type="button" data-color="#24213c" style="background:#24213c" aria-label="Dark paper"></button>
+ </div>
+ <label>Choose app theme</label>
+ <div class="themeGrid" id="themeGrid">
+  <button class="themeChoice" type="button" data-theme="gold" style="background:linear-gradient(135deg,#17120d,#b8862d)"><span>✨ Dark Gold</span></button>
+  <button class="themeChoice" type="button" data-theme="pink" style="background:linear-gradient(135deg,#ff8ab8,#7d174e)"><span>🌹 Rose Pink</span></button>
+  <button class="themeChoice" type="button" data-theme="green" style="background:linear-gradient(135deg,#146b38,#08291d)"><span>🌿 Forest Green</span></button>
+  <button class="themeChoice" type="button" data-theme="sunset" style="background:linear-gradient(135deg,#ff9c46,#8d285b)"><span>🌅 Sunset Glow</span></button>
+  <button class="themeChoice" type="button" data-theme="lavender" style="background:linear-gradient(135deg,#8055b8,#29145e)"><span>💜 Lavender Dream</span></button>
+  <button class="themeChoice" type="button" data-theme="roseGold" style="background:linear-gradient(135deg,#3d2026,#bd806e)"><span>🌸 Rose Gold</span></button>
+  <button class="themeChoice" type="button" data-theme="white" style="background:linear-gradient(135deg,#fff,#c9d0dd);color:#24213c"><span>🤍 Minimal White</span></button>
+ </div>
+ <p class="note">Your font, text size, writing colour and theme are saved on this device.</p>
+</div>
+
 <div class="actions"><button id="saveBtn">Save entry</button><button class="secondary" id="clearBtn">Clear</button></div>
 <div class="status" id="saveStatus" aria-live="polite"></div>
 </section>
+
 <aside class="card">
-<div class="topline"><h2>📚 Your diary</h2><span class="pill" id="count">0 entries</span></div>
-<input id="search" placeholder="Search entries..." aria-label="Search entries">
-<div id="entries"><p class="muted">Your entries will appear here.</p></div>
-<div id="accountPanel"><hr>
-<h2>📦 Backup & Transfer</h2>
-<p class="note">MY DIARY keeps entries on this device. Create an encrypted backup file to move your diary to another phone, or import a backup file here. No Google account or cloud connection is used.</p>
-<label for="backupPass">Backup password</label><input id="backupPass" type="password" minlength="8" placeholder="At least 8 characters">
-<p class="note">Use the same password when importing this backup. Keep it somewhere safe; it cannot be recovered if you forget it.</p>
-<div class="actions"><button id="exportBtn">Export encrypted backup</button><label class="filelabel" for="importFile">Import backup</label><input class="hidden" id="importFile" type="file" accept=".mydiary,application/octet-stream,application/json"></div>
-<div class="status" id="backupStatus" aria-live="polite"></div>
-</div>
+ <div class="topline"><h2>📚 Your diary</h2><span class="pill" id="count">0 entries</span></div>
+ <input id="search" placeholder="Search entries..." aria-label="Search entries">
+ <div id="entries"><p class="muted">Your entries will appear here.</p></div>
+ <div id="accountPanel">
+  <hr><h2>📦 Backup & Transfer</h2>
+  <p class="note">MY DIARY keeps entries on this device. Create an encrypted backup file to move your diary to another phone, or import a backup file here. No Google account or cloud connection is used.</p>
+  <label for="backupPass">Backup password</label>
+  <input id="backupPass" type="password" minlength="8" placeholder="At least 8 characters">
+  <p class="note">Use the same password when importing this backup. Keep it somewhere safe; it cannot be recovered if you forget it.</p>
+  <div class="actions">
+   <button id="exportBtn">Export encrypted backup</button>
+   <label class="filelabel" for="importFile">Import backup</label>
+   <input class="hidden" id="importFile" type="file" accept=".mydiary,application/octet-stream,application/json">
+  </div>
+  <div class="status" id="backupStatus" aria-live="polite"></div>
+  <div id="backupReminderBox" class="featureCard" style="margin-top:12px">
+   <h3>Backup status</h3>
+   <p id="backupLastInfo" class="note">Checking last backup…</p>
+   <p class="note" style="margin-top:8px"><strong>Included in encrypted backups:</strong> diary text, titles, dates, moods, attached photos (as data), and voice recordings.</p>
+   <p class="note"><strong>Not included:</strong> your account password/PIN, App Lock PIN, writing appearance settings, theme, reminder time, or browser data outside this app. Clearing site data or losing the device still risks loss if you have no backup file.</p>
+  </div>
+ </div>
 </aside>
 </main>
 </section>
+
 <section id="settingsPage" class="page hidden"><div class="card"><h2>⚙️ Settings & Appearance</h2><div id="settingsMount"></div></div></section>
 <section id="accountPage" class="page hidden"><div class="card"><div class="topline"><h2>📦 Backup & Transfer</h2><button class="secondary" data-page="homePage">Back to Diary</button></div><div id="accountMount"></div></div></section>
 <section id="calendarPage" class="page hidden"><div class="card"><h2>📅 Diary Calendar</h2><label for="calendarMonth">Choose month</label><input id="calendarMonth" type="month"><div id="calendarResults"></div></div></section>
-<section id="privacyPage" class="page hidden"><div class="card"><h2>🔒 Privacy Policy</h2><p>MY DIARY stores diary entries, attached photos and voice recordings on this device using your browser storage. The app does not operate a private backend or central diary database.</p><p>MY DIARY does not connect to Google Drive or any cloud backup service. You can create an encrypted backup file and store or transfer it yourself. The file is encrypted in your browser before it is saved.</p><p>Photos attached to entries are stored locally with the entry. Do not attach sensitive photos on a device other people can access. Clearing browser data or losing the device may remove local entries unless you have a backup.</p><p>App settings, including the optional app-lock PIN verifier, are stored locally. The PIN lock is a convenience barrier, not a replacement for device security or encryption of the local diary database.</p><p>You control whether to create, download, restore or delete backups. Keep your backup password safe; it cannot be recovered by this app.</p><h2>Terms of Use</h2><p>Use MY DIARY lawfully and keep your device and backups secure. You are responsible for the content you enter, your backup password and exported files. The app is provided as-is; local browser storage, notifications and photo capacity depend on your device and browser. No service can guarantee that data will never be lost.</p><p class="note">Policy information should be reviewed and updated before public release, especially if app features or data practices change.</p></div></section>
-<section id="morePage" class="page hidden"><div class="featureGrid">
-<div class="card"><h2>♻️ Recycle Bin</h2><div id="trashEntries"></div></div>
-<div class="card"><h2>😊 Mood Tracker</h2><div id="moodSummary"></div></div>
-<div class="card"><h2>🔐 App Lock</h2><p class="note">Set a local PIN to add a lock screen on this device.</p><label for="pinSet">New PIN (4–12 digits)</label><input id="pinSet" inputmode="numeric" maxlength="12" type="password"><div class="actions"><button id="setPinBtn">Set / Change PIN</button><button id="removePinBtn" class="secondary">Remove PIN</button></div><div class="status" id="pinStatus"></div></div>
-<div class="card"><h2>⏰ Reminders</h2><p class="note">Reminders require notification permission and may not fire if the browser is closed.</p><label for="reminderTime">Daily reminder time</label><input id="reminderTime" type="time" value="20:00"><button id="reminderBtn">Enable reminder</button><div class="status" id="reminderStatus"></div></div>
-<div class="card"><h2>📦 Data Management</h2><p id="storageInfo" class="note">Checking local storage…</p><div class="actions"><button id="refreshStorageBtn" class="secondary">Refresh usage</button><button id="exportTextBtn">Export text</button><button id="exportPdfBtn" class="secondary">Print / Save PDF</button></div></div>
-<div class="card"><h2>🖼️ Photo Memories</h2><p class="note">Add photos while writing an entry. Photos are saved locally with the entry.</p><p>Use the photo attachment field on the diary editor.</p></div>
-<div class="card"><h2>❔ Help & Support</h2><p>Write an entry, choose its date and mood, then save. You can record an audio memory or use Speak to write where your browser supports it. Tap an entry to edit it. Deleted entries go to Recycle Bin. Use Backup & Transfer to export an encrypted backup file, including attached audio recordings.</p><p>For a phone change, export an encrypted backup file and import it on the new device using the same backup password.</p></div>
-<div class="card"><h2>ℹ️ About MY DIARY</h2><p>MY DIARY · Version 2.1</p><p class="note">A private, browser-based diary designed for your personal memories. Your entries stay on your device unless you choose to export or back them up.</p></div>
-</div></section>
-<div id="lockOverlay" class="locked hidden"><div class="card"><h2>🔐 MY DIARY is locked</h2><p>Enter your App Lock PIN to continue.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="12"><button id="unlockBtn">Unlock</button><button id="forgotAppPinBtn" class="secondary" style="margin-left:6px">Forgot PIN?</button><div id="unlockStatus" class="status"></div><div id="appPinRecovery" class="hidden"><hr><h2>Recover App Lock PIN</h2><p class="note">Answer your 3 account security questions to set a new App Lock PIN.</p><div id="appPinQuestions"></div><label for="recoveryPin">New App Lock PIN (4–12 digits)</label><input id="recoveryPin" type="password" inputmode="numeric" maxlength="12"><label for="recoveryPin2">Confirm new PIN</label><input id="recoveryPin2" type="password" inputmode="numeric" maxlength="12"><button id="recoverAppPinBtn">Verify & reset PIN</button><div id="appPinRecoveryStatus" class="status"></div></div></div></div>
+
+<section id="privacyPage" class="page hidden">
+ <div class="card">
+  <h2>🔒 Privacy & Security Information</h2>
+  <p>MY DIARY stores diary entries, attached photos and voice recordings on this device using your browser’s local storage (IndexedDB and localStorage). The app does not operate a private backend or central diary database.</p>
+  <p><strong>What is encrypted:</strong> Only the optional backup files you export are encrypted with the password you choose (AES-GCM in the browser). The live diary database on the device is <em>not</em> encrypted at rest by this app.</p>
+  <p><strong>App Lock PIN and account login</strong> are convenience barriers stored as salted hashes on this device. They are not a substitute for device lock, full-disk encryption, or keeping your phone physically secure.</p>
+  <p>MY DIARY does not connect to Google Drive or any cloud backup service. You create and store encrypted backup files yourself. Keep your backup password safe; the app cannot recover it.</p>
+  <p>Photos attached to entries are stored locally with the entry. Do not attach highly sensitive photos on a shared device. Clearing browser data, uninstalling the PWA, or losing the device can remove local entries unless you have a recent backup file.</p>
+  <p>The privacy overlay that appears when you switch away from the app hides the diary content on screen. It does <em>not</em> prevent operating-system screenshots, screen recording, or access by other apps that have elevated privileges.</p>
+  <p>Progressive delays after failed login or App Lock attempts reduce casual guessing. They do not stop a determined attacker who already has physical access to an unlocked browser profile.</p>
+  <h2>Terms of Use</h2>
+  <p>Use MY DIARY lawfully and keep your device and backups secure. You are responsible for the content you enter, your backup password and exported files. The app is provided as-is; local browser storage, notifications and photo capacity depend on your device and browser. No service can guarantee that data will never be lost.</p>
+  <p class="note">Policy information should be reviewed and updated before public release, especially if app features or data practices change.</p>
+ </div>
+</section>
+
+<section id="morePage" class="page hidden">
+ <div class="featureGrid">
+  <div class="card"><h2>♻️ Recycle Bin</h2><div id="trashEntries"></div></div>
+  <div class="card"><h2>😊 Mood Tracker</h2><div id="moodSummary"></div></div>
+  <div class="card"><h2>🔐 App Lock</h2><p class="note">Set a local PIN to add a lock screen on this device. Failed attempts use progressive delays.</p>
+   <label for="pinSet">New PIN (4–12 digits)</label><input id="pinSet" inputmode="numeric" maxlength="12" type="password">
+   <div class="actions"><button id="setPinBtn">Set / Change PIN</button><button id="removePinBtn" class="secondary">Remove PIN</button></div><div class="status" id="pinStatus"></div>
+  </div>
+  <div class="card"><h2>⏰ Reminders</h2><p class="note">Reminders require notification permission and may not fire if the browser is closed.</p>
+   <label for="reminderTime">Daily reminder time</label><input id="reminderTime" type="time" value="20:00"><button id="reminderBtn">Enable reminder</button><div class="status" id="reminderStatus"></div>
+  </div>
+  <div class="card"><h2>📦 Data Management</h2><p id="storageInfo" class="note">Checking local storage…</p>
+   <div class="actions"><button id="refreshStorageBtn" class="secondary">Refresh usage</button><button id="exportTextBtn">Export text</button><button id="exportPdfBtn" class="secondary">Print / Save PDF</button></div>
+  </div>
+  <div class="card"><h2>🖼️ Photo Memories</h2><p class="note">Add photos while writing an entry. Photos are saved locally with the entry.</p><p>Use the photo attachment field on the diary editor.</p></div>
+  <div class="card"><h2>❔ Help & Support</h2><p>Write an entry, choose its date and mood, then save. You can record an audio memory or use Speak to write where your browser supports it. Tap Edit on an entry to change it. Deleted entries go to Recycle Bin. Use Backup & Transfer to export an encrypted backup file, including attached audio recordings.</p><p>For a phone change, export an encrypted backup file and import it on the new device using the same backup password.</p></div>
+  <div class="card"><h2>ℹ️ About MY DIARY</h2><p>MY DIARY · Version 2.3</p><p class="note">A private, browser-based diary designed for your personal memories. Your entries stay on your device unless you choose to export or back them up.</p></div>
+ </div>
+</section>
+
+<div id="lockOverlay" class="locked hidden">
+ <div class="card">
+  <h2>🔐 MY DIARY is locked</h2><p>Enter your App Lock PIN to continue.</p>
+  <input id="unlockPin" type="password" inputmode="numeric" maxlength="12">
+  <button id="unlockBtn">Unlock</button><button id="forgotAppPinBtn" class="secondary" style="margin-left:6px">Forgot PIN?</button>
+  <div id="unlockStatus" class="status"></div>
+  <div id="appPinRecovery" class="hidden">
+   <hr><h2>Recover App Lock PIN</h2><p class="note">Answer your 3 account security questions to set a new App Lock PIN.</p>
+   <div id="appPinQuestions"></div>
+   <label for="recoveryPin">New App Lock PIN (4–12 digits)</label><input id="recoveryPin" type="password" inputmode="numeric" maxlength="12">
+   <label for="recoveryPin2">Confirm new PIN</label><input id="recoveryPin2" type="password" inputmode="numeric" maxlength="12">
+   <button id="recoverAppPinBtn">Verify & reset PIN</button><div id="appPinRecoveryStatus" class="status"></div>
+  </div>
+ </div>
+</div>
+
 <script>
-// Local account gate: credentials and recovery verifiers are stored on this device only.
+'use strict';
+
 function $(id){return document.getElementById(id)}
 const ACCOUNT_KEY='myDiaryLocalAccountV1';
 const securityQuestions=[
- 'What was your childhood nickname?',
- 'What was the name of your first school?',
- 'What is the name of a childhood friend?',
- 'What was your favourite childhood subject?',
- 'What was the name of your first pet?',
- 'In which city were you born?',
- 'What was your favourite childhood food?',
- 'What was the name of your favourite childhood teacher?'
+ 'What was your childhood nickname?','What was the name of your first school?',
+ 'What is the name of a childhood friend?','What was your favourite childhood subject?',
+ 'What was the name of your first pet?','In which city were you born?',
+ 'What was your favourite childhood food?','What was the name of your favourite childhood teacher?'
 ];
 const authViews=['authWelcome','registerForm','loginForm','forgotForm'];
-function authView(id){authViews.forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function authStatus(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='status '+type;}
-function bytesHex(bytes){return Array.from(bytes).map(x=>x.toString(16).padStart(2,'0')).join('');}
-async function deriveVerifier(value,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,256);return bytesHex(new Uint8Array(bits));}
-function randomSalt(){return crypto.getRandomValues(new Uint8Array(16));}
-async function makeCredential(value){const salt=randomSalt();return {salt:bytesHex(salt),hash:await deriveVerifier(value,salt)};}
-async function verifyCredential(value,record){return !!record&&await deriveVerifier(value,Uint8Array.from(record.salt.match(/../g).map(x=>parseInt(x,16))) )===record.hash;}
-function makeQuestionControls(containerId,prefix,withAnswers){const box=$(containerId);box.innerHTML='';for(let i=0;i<3;i++){const wrap=document.createElement('div');wrap.className='authQuestion';const label=document.createElement('label');label.textContent='Security question '+(i+1);const select=document.createElement('select');select.id=prefix+'Q'+i;select.required=true;select.innerHTML='<option value="">Choose a question</option>'+securityQuestions.map((q,n)=>'<option value="'+n+'">'+q+'</option>').join('');wrap.append(label,select);if(withAnswers){const al=document.createElement('label');al.textContent='Your answer';const input=document.createElement('input');input.id=prefix+'A'+i;input.required=true;input.autocomplete='off';input.placeholder='Your answer';wrap.append(al,input);}box.append(wrap);}}
+function authView(id){authViews.forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function authStatus(id,msg,type=''){const e=$(id);if(e){e.textContent=msg;e.className='status '+type}}
+function bytesHex(bytes){return Array.from(bytes).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function deriveVerifier(value,salt){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,256);
+ return bytesHex(new Uint8Array(bits));
+}
+function randomSalt(){return crypto.getRandomValues(new Uint8Array(16))}
+async function makeCredential(value){const salt=randomSalt();return{salt:bytesHex(salt),hash:await deriveVerifier(value,salt)}}
+async function verifyCredential(value,record){
+ if(!record||!record.salt||!record.hash||!/^[a-f0-9]{32}$/i.test(record.salt))return false;
+ const result=await deriveVerifier(value,Uint8Array.from(record.salt.match(/../g).map(x=>parseInt(x,16))));
+ return result===record.hash;
+}
+function safeJSONParse(str,fallback=null){try{return str?JSON.parse(str):fallback}catch{return fallback}}
+
+const LOGIN_ATTEMPT_KEY='myDiaryLoginAttempts';
+const PIN_ATTEMPT_KEY='myDiaryPinAttempts';
+function getAttempts(key){return safeJSONParse(localStorage.getItem(key),{count:0,lockedUntil:0})||{count:0,lockedUntil:0}}
+function setAttempts(key,data){localStorage.setItem(key,JSON.stringify(data))}
+function delayForAttempt(count){if(count<=1)return 0;if(count===2)return 2000;if(count===3)return 5000;if(count===4)return 15000;if(count===5)return 30000;return 60000}
+function isLockedOut(key){const a=getAttempts(key);return a.lockedUntil&&Date.now()<a.lockedUntil}
+function remainingLockMs(key){const a=getAttempts(key);return Math.max(0,a.lockedUntil-Date.now())}
+function recordFailedAttempt(key){const a=getAttempts(key);a.count=(a.count||0)+1;const delay=delayForAttempt(a.count);a.lockedUntil=Date.now()+delay;setAttempts(key,a);return delay}
+function clearAttempts(key){localStorage.removeItem(key)}
+
+function makeQuestionControls(containerId,prefix,withAnswers){
+ const box=$(containerId);if(!box)return;box.innerHTML='';
+ for(let i=0;i<3;i++){
+  const wrap=document.createElement('div');wrap.className='authQuestion';
+  const label=document.createElement('label');label.textContent='Security question '+(i+1);
+  const select=document.createElement('select');select.id=prefix+'Q'+i;select.required=true;
+  select.innerHTML='<option value="">Choose a question</option>'+securityQuestions.map((q,n)=>'<option value="'+n+'">'+q+'</option>').join('');
+  wrap.append(label,select);
+  if(withAnswers){
+   const al=document.createElement('label');al.textContent='Your answer';
+   const input=document.createElement('input');input.id=prefix+'A'+i;input.required=true;input.autocomplete='off';input.placeholder='Your answer';
+   wrap.append(al,input);
+  }
+  box.append(wrap);
+ }
+}
 makeQuestionControls('regQuestions','reg',true);
-function chosenMethod(){return document.querySelector('input[name="loginMethod"]:checked').value;}
-function updateLoginMethodFields(){const pin=chosenMethod()==='pin';$('regPinFields').classList.toggle('hidden',!pin);$('regPasswordFields').classList.toggle('hidden',pin);$('regPassword').required=!pin;$('regPassword2').required=!pin;$('regPin').required=pin;$('regPin2').required=pin;}
+
+function chosenMethod(){return document.querySelector('input[name="loginMethod"]:checked').value}
+function updateLoginMethodFields(){
+ const pin=chosenMethod()==='pin';
+ $('regPinFields').classList.toggle('hidden',!pin);
+ $('regPasswordFields').classList.toggle('hidden',pin);
+ $('regPassword').required=!pin;$('regPassword2').required=!pin;
+ $('regPin').required=pin;$('regPin2').required=pin;
+}
 document.querySelectorAll('input[name="loginMethod"]').forEach(r=>r.addEventListener('change',updateLoginMethodFields));
 updateLoginMethodFields();
+
 $('showRegister').onclick=()=>{if(localStorage.getItem(ACCOUNT_KEY)){authView('loginForm');return}authView('registerForm')};
 $('showLogin').onclick=()=>authView('loginForm');
 $('loginCreateAccount').onclick=()=>{if(localStorage.getItem(ACCOUNT_KEY)){authStatus('loginStatus','An account already exists on this device. Log in or recover it.','bad');return}authView('registerForm')};
-$('cancelRegister').onclick=()=>authView('authWelcome');$('cancelLogin').onclick=()=>authView('authWelcome');$('cancelForgot').onclick=()=>authView('loginForm');
-$('forgotOpen').onclick=()=>{authView('forgotForm');$('forgotUser').value=$('loginUser').value;const account=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');$('forgotQuestions').innerHTML='';if(account){account.questions.forEach((item,i)=>{const wrap=document.createElement('div');wrap.className='authQuestion';const label=document.createElement('label');label.textContent=securityQuestions[item.q];const input=document.createElement('input');input.id='forgotA'+i;input.required=true;input.autocomplete='off';input.placeholder='Your answer';wrap.append(label,input);$('forgotQuestions').append(wrap)})}};
-$('registerForm').onsubmit=async e=>{e.preventDefault();try{if(localStorage.getItem(ACCOUNT_KEY)){authStatus('regStatus','An account already exists on this device.','bad');return}const username=$('regUser').value.trim();if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){authStatus('regStatus','Use 3–24 letters, numbers, dots, underscores or hyphens for your username.','bad');return}const method=chosenMethod(),secret=method==='password'?$('regPassword').value:$('regPin').value,confirmSecret=method==='password'?$('regPassword2').value:$('regPin2').value;if(secret!==confirmSecret){authStatus('regStatus','The confirmation does not match.','bad');return}if(method==='password'&&secret.length<8){authStatus('regStatus','Use at least 8 characters for your password.','bad');return}if(method==='pin'&&!/^\d{4,12}$/.test(secret)){authStatus('regStatus','PIN must contain 4–12 digits.','bad');return}const questions=[];for(let i=0;i<3;i++){const q=Number($('regQ'+i).value),answer=$('regA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');if(!Number.isInteger(q)||!$('regQ'+i).value||!answer)throw Error('Choose and answer all 3 security questions.');if(questions.some(x=>x.q===q))throw Error('Choose 3 different security questions.');questions.push({q,verifier:await makeCredential(answer)})}const credential=await makeCredential(secret);localStorage.setItem(ACCOUNT_KEY,JSON.stringify({username:username.toLowerCase(),displayName:username,method,credential,questions,createdAt:Date.now()}));sessionStorage.setItem('myDiaryAuthenticated','yes');$('authGate').classList.add('hidden');authStatus('regStatus','Account created.','good');}catch(err){authStatus('regStatus',err.message||'Could not create account.','bad')}};
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{const account=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');if(!account){authView('registerForm');return}const username=$('loginUser').value.trim().toLowerCase();if(username!==account.username||!await verifyCredential($('loginSecret').value,account.credential)){authStatus('loginStatus','Username or password/PIN is incorrect.','bad');return}sessionStorage.setItem('myDiaryAuthenticated','yes');$('authGate').classList.add('hidden');$('loginSecret').value='';}catch(err){authStatus('loginStatus','Login could not be completed.','bad')}};
-$('forgotForm').onsubmit=async e=>{e.preventDefault();try{const account=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');if(!account||$('forgotUser').value.trim().toLowerCase()!==account.username)throw Error('Account not found.');for(let i=0;i<3;i++){const answer=$('forgotA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');if(!await verifyCredential(answer,account.questions[i].verifier))throw Error('One or more security answers are incorrect.')}const next=$('newCredential').value,again=$('newCredential2').value;if(next!==again)throw Error('The new credential entries do not match.');if(account.method==='password'&&next.length<8)throw Error('New password must be at least 8 characters.');if(account.method==='pin'&&!/^\d{4,12}$/.test(next))throw Error('New PIN must contain 4–12 digits.');account.credential=await makeCredential(next);localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));authStatus('forgotStatus','Credential reset successfully. You can now log in.','good');$('newCredential').value='';$('newCredential2').value='';setTimeout(()=>authView('loginForm'),900);}catch(err){authStatus('forgotStatus',err.message||'Recovery failed.','bad')}};
-if(sessionStorage.getItem('myDiaryAuthenticated')!=='yes'){$('authGate').classList.remove('hidden');if(localStorage.getItem(ACCOUNT_KEY))authView('loginForm');else authView('authWelcome');}
+$('cancelRegister').onclick=()=>authView('authWelcome');
+$('cancelLogin').onclick=()=>authView('authWelcome');
+$('cancelForgot').onclick=()=>authView('loginForm');
 
+$('forgotOpen').onclick=()=>{
+ authView('forgotForm');
+ $('forgotUser').value=$('loginUser').value;
+ const account=safeJSONParse(localStorage.getItem(ACCOUNT_KEY));
+ $('forgotQuestions').innerHTML='';
+ if(account&&Array.isArray(account.questions)){
+  account.questions.forEach((item,i)=>{
+   const wrap=document.createElement('div');wrap.className='authQuestion';
+   const label=document.createElement('label');label.textContent=securityQuestions[item.q]||'Security question';
+   const input=document.createElement('input');input.id='forgotA'+i;input.required=true;input.autocomplete='off';input.placeholder='Your answer';
+   wrap.append(label,input);$('forgotQuestions').append(wrap);
+  });
+ }
+};
+
+$('registerForm').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  if(localStorage.getItem(ACCOUNT_KEY)){authStatus('regStatus','An account already exists on this device.','bad');return}
+  const username=$('regUser').value.trim();
+  if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){authStatus('regStatus','Use 3–24 letters, numbers, dots, underscores or hyphens for your username.','bad');return}
+  const method=chosenMethod();
+  const secret=method==='password'?$('regPassword').value:$('regPin').value;
+  const confirmSecret=method==='password'?$('regPassword2').value:$('regPin2').value;
+  if(secret!==confirmSecret){authStatus('regStatus','The confirmation does not match.','bad');return}
+  if(method==='password'&&secret.length<8){authStatus('regStatus','Use at least 8 characters for your password.','bad');return}
+  if(method==='pin'&&!/^\d{4,12}$/.test(secret)){authStatus('regStatus','PIN must contain 4–12 digits.','bad');return}
+  const questions=[];
+  for(let i=0;i<3;i++){
+   const q=Number($('regQ'+i).value);
+   const answer=$('regA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');
+   if(!Number.isInteger(q)||!$('regQ'+i).value||!answer)throw new Error('Choose and answer all 3 security questions.');
+   if(questions.some(x=>x.q===q))throw new Error('Choose 3 different security questions.');
+   questions.push({q,verifier:await makeCredential(answer)});
+  }
+  const credential=await makeCredential(secret);
+  localStorage.setItem(ACCOUNT_KEY,JSON.stringify({username:username.toLowerCase(),displayName:username,method,credential,questions,createdAt:Date.now()}));
+  sessionStorage.setItem('myDiaryAuthenticated','yes');
+  $('authGate').classList.add('hidden');
+  authStatus('regStatus','Account created.','good');
+ }catch(err){authStatus('regStatus',err.message||'Could not create account.','bad')}
+};
+
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  if(isLockedOut(LOGIN_ATTEMPT_KEY)){authStatus('loginStatus','Too many attempts. Try again in '+Math.ceil(remainingLockMs(LOGIN_ATTEMPT_KEY)/1000)+' seconds.','bad');return}
+  const account=safeJSONParse(localStorage.getItem(ACCOUNT_KEY));
+  if(!account){authView('registerForm');return}
+  const username=$('loginUser').value.trim().toLowerCase();
+  const ok=username===account.username&&await verifyCredential($('loginSecret').value,account.credential);
+  if(!ok){
+   const delay=recordFailedAttempt(LOGIN_ATTEMPT_KEY);
+   authStatus('loginStatus','Username or password/PIN is incorrect.'+(delay?' Wait '+Math.ceil(delay/1000)+'s before trying again.':''),'bad');
+   return;
+  }
+  clearAttempts(LOGIN_ATTEMPT_KEY);
+  sessionStorage.setItem('myDiaryAuthenticated','yes');
+  $('authGate').classList.add('hidden');$('loginSecret').value='';
+ }catch(err){authStatus('loginStatus','Login could not be completed.','bad')}
+};
+
+$('forgotForm').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  const account=safeJSONParse(localStorage.getItem(ACCOUNT_KEY));
+  if(!account||$('forgotUser').value.trim().toLowerCase()!==account.username)throw new Error('Account not found.');
+  for(let i=0;i<3;i++){
+   const answer=$('forgotA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');
+   if(!account.questions[i]||!await verifyCredential(answer,account.questions[i].verifier))throw new Error('One or more security answers are incorrect.');
+  }
+  const next=$('newCredential').value,again=$('newCredential2').value;
+  if(next!==again)throw new Error('The new credential entries do not match.');
+  if(account.method==='password'&&next.length<8)throw new Error('New password must be at least 8 characters.');
+  if(account.method==='pin'&&!/^\d{4,12}$/.test(next))throw new Error('New PIN must contain 4–12 digits.');
+  account.credential=await makeCredential(next);
+  localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account));
+  authStatus('forgotStatus','Credential reset successfully. You can now log in.','good');
+  $('newCredential').value='';$('newCredential2').value='';
+  setTimeout(()=>authView('loginForm'),900);
+ }catch(err){authStatus('forgotStatus',err.message||'Recovery failed.','bad')}
+};
+
+if(sessionStorage.getItem('myDiaryAuthenticated')!=='yes'){
+ $('authGate').classList.remove('hidden');
+ if(localStorage.getItem(ACCOUNT_KEY))authView('loginForm');else authView('authWelcome');
+}
 </script>
+
 <script>
 'use strict';
+
 const DB_NAME='myDiaryLocalDB',STORE='entries',BACKUP_NAME='MY_DIARY_BACKUP.mydiary';
-let db,editingId=null,mediaRecorder=null,recordingStream=null,recordingChunks=[],pendingAudio=null,removeAudio=false,audioObjectUrl=null,speechRecognition=null;
-const status=(id,msg,type='')=>{const e=$(id);e.textContent=msg;e.className='status '+type};
-const today=()=>new Date().toISOString().slice(0,10);
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('date','date')}if(!d.objectStoreNames.contains('trash'))d.createObjectStore('trash',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function allEntries(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.filter(x=>!x.deletedAt).sort((a,b)=>b.date.localeCompare(a.date)||b.updatedAt-a.updatedAt));r.onerror=()=>reject(r.error)})}
-function putEntry(v){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-async function render(){const list=await allEntries(),q=$('search').value.toLowerCase();$('count').textContent=list.length+' entr'+(list.length===1?'y':'ies');const shown=list.filter(x=>(x.title+' '+x.body+' '+x.mood).toLowerCase().includes(q));$('entries').innerHTML='';if(!shown.length){$('entries').innerHTML='<p class="muted">No matching entries yet.</p>';return}shown.forEach(x=>{const el=document.createElement('article');el.className='entry';const t=document.createElement('strong');t.textContent=(x.mood||'')+' '+(x.title||'Untitled');const d=document.createElement('small');d.textContent=x.date;const p=document.createElement('p');p.textContent=x.body.slice(0,180)+(x.body.length>180?'…':'');el.append(t,d,p);if(x.audio){const audioTag=document.createElement('small');audioTag.textContent='🎙️ Voice recording attached';audioTag.style.display='block';audioTag.style.marginTop='6px';el.append(audioTag)}const acts=document.createElement('div');acts.className='entryActions';const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>loadEntry(x);const del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=async()=>{if(confirm('Move this entry to Recycle Bin?')){await softDelete(x);await render();renderTrash()}};acts.append(edit,del);el.append(acts);$('entries').append(el)})}
-function loadEntry(x){editingId=x.id;pendingAudio=null;removeAudio=false;setVoicePreview(x.audio||null);$('entryPhoto').value='';$('entryPhotoPreview')?.remove();if(x.photo){const im=document.createElement('img');im.id='entryPhotoPreview';im.className='photoPreview';im.src=x.photo;$('entryBody').insertAdjacentElement('beforebegin',im)}$('entryTitle').value=x.title;$('entryDate').value=x.date;$('entryMood').value=x.mood;$('entryBody').value=x.body;$('formTitle').textContent='Edit diary entry';$('saveBtn').textContent='Update entry';status('saveStatus','Editing selected entry.')}
-function clearForm(){editingId=null;pendingAudio=null;removeAudio=false;setVoicePreview(null);if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();$('entryTitle').value='';$('entryDate').value=today();$('entryMood').selectedIndex=0;$('entryBody').value='';$('entryPhoto').value='';$('entryPhotoPreview')?.remove();$('formTitle').textContent='✍️ My Day — Write a diary entry';$('saveBtn').textContent='Save entry';status('saveStatus','')}
-async function save(){if(mediaRecorder&&mediaRecorder.state==='recording'){status('saveStatus','Stop the voice recording before saving.','bad');return}const title=$('entryTitle').value.trim(),body=$('entryBody').value.trim(),existing=editingId?(await allEntries()).find(x=>x.id===editingId):null;if(!title&&!body&&!pendingAudio&&!(existing?.audio&&!removeAudio)){status('saveStatus','Write something or attach a voice recording first.','bad');return}let photo=existing?.photo||null;let audio=removeAudio?null:(pendingAudio||existing?.audio||null);const file=$('entryPhoto').files[0];if(file){if(file.size>3*1024*1024){status('saveStatus','Please choose a photo under 3 MB.','bad');return}photo=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(file)})}const item={id:editingId||crypto.randomUUID(),title,date:$('entryDate').value||today(),mood:$('entryMood').value,body,photo,audio,updatedAt:Date.now()};try{await putEntry(item);clearForm();await render();status('saveStatus','Saved on this device.','good')}catch(e){status('saveStatus','Could not save: '+e.message,'bad')}}
+let db,editingId=null,mediaRecorder=null,recordingStream=null,recordingChunks=[],pendingAudio=null,removeAudio=false,audioObjectUrl=null,speechRecognition=null,speechActive=false,discardRecording=false;
+const status=(id,msg,type='')=>{const e=$(id);if(e){e.textContent=msg;e.className='status '+type}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB_NAME,2);
+  req.onupgradeneeded=()=>{
+   const d=req.result;
+   let s;
+   if(!d.objectStoreNames.contains(STORE))s=d.createObjectStore(STORE,{keyPath:'id'});
+   else s=req.transaction.objectStore(STORE);
+   if(!s.indexNames.contains('date'))s.createIndex('date','date');
+   if(!d.objectStoreNames.contains('trash'))d.createObjectStore('trash',{keyPath:'id'});
+  };
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+function allEntries(){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(STORE).objectStore(STORE).getAll();
+  r.onsuccess=()=>resolve(r.result.filter(x=>!x.deletedAt).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.updatedAt||0)-(a.updatedAt||0)));
+  r.onerror=()=>reject(r.error);
+ });
+}
+function putEntry(v){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);
+  r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);
+ });
+}
+function deleteEntry(id){
+ return new Promise((resolve,reject)=>{
+  const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);
+  r.onsuccess=resolve;r.onerror=()=>reject(r.error);
+ });
+}
+function makeId(){return crypto.randomUUID?crypto.randomUUID():'entry-'+Date.now()+'-'+Math.random().toString(36).slice(2)}
+
+async function render(){
+ const list=await allEntries(),q=$('search').value.toLowerCase();
+ $('count').textContent=list.length+' entr'+(list.length===1?'y':'ies');
+ const shown=list.filter(x=>(String(x.title||'')+' '+String(x.body||'')+' '+String(x.mood||'')).toLowerCase().includes(q));
+ $('entries').innerHTML='';
+ if(!shown.length){$('entries').innerHTML='<p class="muted">No matching entries yet.</p>';return}
+ shown.forEach(x=>{
+  const el=document.createElement('article');el.className='entry';
+  const t=document.createElement('strong');t.textContent=(x.mood||'')+' '+(x.title||'Untitled');
+  const d=document.createElement('small');d.textContent=x.date||'';
+  const p=document.createElement('p');const body=String(x.body||'');p.textContent=body.slice(0,180)+(body.length>180?'…':'');
+  el.append(t,d,p);
+  if(x.audio){const a=document.createElement('small');a.textContent='🎙️ Voice recording attached';a.style.display='block';a.style.marginTop='6px';el.append(a)}
+  const acts=document.createElement('div');acts.className='entryActions';
+  const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>loadEntry(x);
+  const del=document.createElement('button');del.textContent='Delete';del.className='danger';
+  del.onclick=async()=>{if(confirm('Move this entry to Recycle Bin?')){await softDelete(x);await render();renderTrash()}};
+  acts.append(edit,del);el.append(acts);$('entries').append(el);
+ });
+}
+
+function loadEntry(x){
+ editingId=x.id;pendingAudio=null;removeAudio=false;setVoicePreview(x.audio||null);
+ $('entryPhoto').value='';
+ const prev=$('entryPhotoPreview');if(prev)prev.remove();
+ if(x.photo){const im=document.createElement('img');im.id='entryPhotoPreview';im.className='photoPreview';im.src=x.photo;$('entryBody').insertAdjacentElement('beforebegin',im)}
+ $('entryTitle').value=x.title||'';$('entryDate').value=x.date||today();$('entryMood').value=x.mood||'😊 Happy';$('entryBody').value=x.body||'';
+ $('formTitle').textContent='Edit diary entry';$('saveBtn').textContent='Update entry';
+ status('saveStatus','Editing selected entry.');stopTTS();
+}
+
+function clearForm(){
+ editingId=null;pendingAudio=null;removeAudio=false;setVoicePreview(null);
+ if(mediaRecorder&&mediaRecorder.state==='recording'){discardRecording=true;mediaRecorder.stop()}
+ $('entryTitle').value='';$('entryDate').value=today();$('entryMood').selectedIndex=0;$('entryBody').value='';$('entryPhoto').value='';
+ const prev=$('entryPhotoPreview');if(prev)prev.remove();
+ $('formTitle').textContent='✍️ My Day — Write a diary entry';$('saveBtn').textContent='Save entry';
+ status('saveStatus','');stopTTS();
+}
+
+async function save(){
+ if(mediaRecorder&&mediaRecorder.state==='recording'){status('saveStatus','Stop the voice recording before saving.','bad');return}
+ const title=$('entryTitle').value.trim(),body=$('entryBody').value.trim();
+ const existing=editingId?(await allEntries()).find(x=>x.id===editingId):null;
+ if(!title&&!body&&!pendingAudio&&!(existing&&existing.audio&&!removeAudio)){status('saveStatus','Write something or attach a voice recording first.','bad');return}
+ try{
+  let photo=existing?existing.photo:null;
+  const audio=removeAudio?null:(pendingAudio||(existing?existing.audio:null)||null);
+  const file=$('entryPhoto').files[0];
+  if(file){
+   if(!file.type.startsWith('image/'))throw new Error('Please choose an image file.');
+   if(file.size>3*1024*1024)throw new Error('Please choose a photo under 3 MB.');
+   photo=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=()=>rej(new Error('Could not read the photo.'));rd.readAsDataURL(file)});
+  }
+  const item={id:editingId||makeId(),title,date:$('entryDate').value||today(),mood:$('entryMood').value,body,photo,audio,updatedAt:Date.now()};
+  await putEntry(item);clearForm();await render();status('saveStatus','Saved on this device.','good');
+ }catch(e){status('saveStatus','Could not save: '+(e.message||'Unknown error'),'bad')}
+}
+
 function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
-function dataURLToBlob(dataUrl){const parts=dataUrl.split(','),match=parts[0].match(/data:([^;]+);base64/);const binary=atob(parts[1]),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:match?match[1]:'application/octet-stream'})}
-async function makeBackup(){const entries=await allEntries(),packed=[];for(const entry of entries){const copy={...entry};if(copy.audio instanceof Blob)copy.audio={__myDiaryAudioDataUrl:await blobToDataURL(copy.audio)};packed.push(copy)}return{format:'MY_DIARY_BACKUP',version:2,createdAt:new Date().toISOString(),entries:packed}}
-async function encryptBackup(){const pass=$('backupPass').value;if(pass.length<8)throw Error('Use a backup password of at least 8 characters.');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);const plain=new TextEncoder().encode(JSON.stringify(await makeBackup()));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);return new Blob([JSON.stringify({format:'MY_DIARY_ENCRYPTED',version:1,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(cipher))})],{type:'application/octet-stream'})}
-async function decryptBackup(blob){const pass=$('backupPass').value;if(pass.length<8)throw Error('Enter the backup password (at least 8 characters).');const pack=JSON.parse(await blob.text());if(pack.format!=='MY_DIARY_ENCRYPTED')throw Error('This is not a MY DIARY encrypted backup.');const salt=unb64(pack.salt),iv=unb64(pack.iv),data=unb64(pack.data);const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);const obj=JSON.parse(new TextDecoder().decode(raw));if(obj.format!=='MY_DIARY_BACKUP'||!Array.isArray(obj.entries))throw Error('Backup contents are invalid.');for(const entry of obj.entries){if(entry.audio&&entry.audio.__myDiaryAudioDataUrl)entry.audio=dataURLToBlob(entry.audio.__myDiaryAudioDataUrl)}return obj}
-function b64(a){let s='';a.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function dataURLToBlob(dataUrl){
+ if(typeof dataUrl!=='string'||!dataUrl.startsWith('data:')||!dataUrl.includes(','))throw new Error('Invalid audio data in backup.');
+ const parts=dataUrl.split(','),match=parts[0].match(/data:([^;]+);base64/);
+ const binary=atob(parts[1]),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new Blob([bytes],{type:match?match[1]:'application/octet-stream'});
+}
+async function makeBackup(){
+ const entries=await allEntries(),packed=[];
+ for(const entry of entries){
+  const copy={...entry};
+  if(copy.audio instanceof Blob)copy.audio={__myDiaryAudioDataUrl:await blobToDataURL(copy.audio)};
+  packed.push(copy);
+ }
+ return{format:'MY_DIARY_BACKUP',version:2,createdAt:new Date().toISOString(),entries:packed};
+}
+function b64(a){let s='';a.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function encryptBackup(){
+ const pass=$('backupPass').value;if(pass.length<8)throw new Error('Use a backup password of at least 8 characters.');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);
+ const plain=new TextEncoder().encode(JSON.stringify(await makeBackup()));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+ return new Blob([JSON.stringify({format:'MY_DIARY_ENCRYPTED',version:1,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(cipher))})],{type:'application/octet-stream'});
+}
+async function decryptBackup(blob){
+ const pass=$('backupPass').value;if(pass.length<8)throw new Error('Enter the backup password (at least 8 characters).');
+ if(blob.size>100*1024*1024)throw new Error('This backup is larger than the 100 MB import limit.');
+ const pack=JSON.parse(await blob.text());
+ if(pack.format!=='MY_DIARY_ENCRYPTED'||pack.version!==1)throw new Error('This is not a supported MY DIARY encrypted backup.');
+ const salt=unb64(pack.salt),iv=unb64(pack.iv),data=unb64(pack.data);
+ if(salt.length!==16||iv.length!==12||!data.length)throw new Error('The backup file is incomplete.');
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ let raw;
+ try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data)}catch{throw new Error('Wrong backup password or damaged backup file.')}
+ const obj=JSON.parse(new TextDecoder().decode(raw));
+ if(obj.format!=='MY_DIARY_BACKUP'||!Array.isArray(obj.entries))throw new Error('Backup contents are invalid.');
+ if(obj.entries.length>10000)throw new Error('This backup contains too many entries.');
+ for(const entry of obj.entries){
+  if(!entry||typeof entry!=='object'||!entry.id||typeof entry.id!=='string'||typeof entry.date!=='string')throw new Error('An entry in this backup is invalid.');
+  entry.title=String(entry.title||'');entry.body=String(entry.body||'');entry.mood=String(entry.mood||'');
+  if(entry.audio&&entry.audio.__myDiaryAudioDataUrl)entry.audio=dataURLToBlob(entry.audio.__myDiaryAudioDataUrl);
+ }
+ return obj;
+}
+function download(blob,name){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
 
-function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));window.scrollTo({top:0,behavior:'smooth'});if(id==='calendarPage')renderCalendar();if(id==='morePage'){renderTrash();renderMood();refreshStorage()}}
+function switchPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='calendarPage')renderCalendar();
+ if(id==='morePage'){renderTrash();renderMood();refreshStorage()}
+ if(id==='accountPage')updateBackupStatusUI();
+}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
-// Move the long controls into their own pages so the diary screen stays compact.
-$('accountMount').append($('accountPanel'));$('settingsMount').append($('settingsPanel'));$('settingsPanel').classList.remove('hidden');$('settingsToggle').onclick=()=>switchPage('settingsPage');
-async function softDelete(x){x.deletedAt=Date.now();await putEntry(x)}
-async function renderTrash(){const r=await new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.deletedAt));q.onerror=()=>reject(q.error)});$('trashEntries').innerHTML='';if(!r.length){$('trashEntries').textContent='Recycle Bin is empty.';return}r.sort((a,b)=>b.deletedAt-a.deletedAt).forEach(x=>{const d=document.createElement('div');d.className='featureCard';const t=document.createElement('b');t.textContent=x.title||'Untitled';const restore=document.createElement('button');restore.textContent='Restore';restore.onclick=async()=>{delete x.deletedAt;await putEntry(x);await render();renderTrash()};const del=document.createElement('button');del.textContent='Delete forever';del.className='danger';del.onclick=async()=>{if(confirm('Permanently delete this entry?')){await new Promise((res,rej)=>{const q=db.transaction(STORE,'readwrite').objectStore(STORE).delete(x.id);q.onsuccess=res;q.onerror=()=>rej(q.error)});renderTrash()}};d.append(t,document.createElement('br'),restore,del);$('trashEntries').append(d)})}
-async function renderCalendar(){const m=$('calendarMonth');if(!m.value)m.value=today().slice(0,7);const entries=await allEntries(),items=entries.filter(x=>x.date.startsWith(m.value));$('calendarResults').innerHTML='';if(!items.length){$('calendarResults').textContent='No entries for this month.';return}items.forEach(x=>{const d=document.createElement('div');d.className='featureCard';d.textContent=x.date+' · '+(x.mood||'')+' · '+(x.title||'Untitled');$('calendarResults').append(d)})}
-$('calendarMonth').addEventListener('change',renderCalendar);
-async function renderMood(){const a=await allEntries(),counts={};a.forEach(x=>counts[x.mood]=(counts[x.mood]||0)+1);$('moodSummary').innerHTML='';Object.entries(counts).forEach(([m,n])=>{const p=document.createElement('p');p.textContent=m+': '+n+' entr'+(n===1?'y':'ies');$('moodSummary').append(p)});if(!a.length)$('moodSummary').textContent='Save entries with moods to see your mood summary.'}
-async function refreshStorage(){try{const a=await allEntries(),bytes=new Blob([JSON.stringify(a.map(x=>({...x,audio:x.audio?{size:x.audio.size,type:x.audio.type}:null}))) ]).size+a.reduce((n,x)=>n+(x.audio?.size||0),0);$('storageInfo').textContent=a.length+' active entries · approximately '+(bytes/1024).toFixed(1)+' KB of entry data. Browser storage estimates may vary.'}catch(e){$('storageInfo').textContent='Storage information unavailable.'}}
-$('refreshStorageBtn').onclick=refreshStorage;
-$('exportTextBtn').onclick=async()=>{const a=await allEntries();const txt=a.map(x=>`${x.date} | ${x.mood||''}\n${x.title||'Untitled'}\n${x.body}\n${x.audio?'[Voice recording attached]':''}\n`).join('\n---\n');download(new Blob([txt],{type:'text/plain'}),'MY_DIARY_entries.txt')};
-$('exportPdfBtn').onclick=async()=>{const a=await allEntries(),w=window.open('','_blank');if(!w){alert('Allow pop-ups to print or save as PDF.');return}w.document.write('<title>MY DIARY export</title><h1>MY DIARY</h1>'+a.map(x=>'<article><h2>'+escapeHtml(x.title||'Untitled')+'</h2><small>'+escapeHtml(x.date+' · '+(x.mood||''))+'</small><p>'+escapeHtml(x.body).replace(/\n/g,'<br>')+'</p></article>').join('<hr>'));w.document.close();w.focus();w.print()};
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function hashPin(pin){return makeCredential('MY_DIARY_LOCAL_PIN:'+pin)}
-$('setPinBtn').onclick=async()=>{const pin=$('pinSet').value;if(!/^\d{4,12}$/.test(pin)){status('pinStatus','Enter 4 to 12 digits.','bad');return}localStorage.setItem('myDiaryPinHash',JSON.stringify(await hashPin(pin)));status('pinStatus','PIN lock enabled on this device.','good');$('pinSet').value=''};
-$('removePinBtn').onclick=()=>{localStorage.removeItem('myDiaryPinHash');status('pinStatus','PIN lock removed.','good')};
-$('unlockBtn').onclick=async()=>{const stored=localStorage.getItem('myDiaryPinHash'),pin=$('unlockPin').value;let ok=false;try{const rec=JSON.parse(stored);ok=await verifyCredential('MY_DIARY_LOCAL_PIN:'+pin,rec)}catch{ok=stored===await (async()=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('MY_DIARY_LOCAL_PIN:'+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')})()}if(ok){$('lockOverlay').classList.add('hidden');$('unlockPin').value='';status('unlockStatus','')}else status('unlockStatus','Incorrect PIN.','bad')};
-$('forgotAppPinBtn').onclick=()=>{const account=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');if(!account){status('unlockStatus','Create an account and security questions first.','bad');return}$('appPinRecovery').classList.remove('hidden');$('appPinQuestions').innerHTML='';account.questions.forEach((item,i)=>{const wrap=document.createElement('div');wrap.className='authQuestion';const label=document.createElement('label');label.textContent=securityQuestions[item.q];const input=document.createElement('input');input.id='appPinA'+i;input.autocomplete='off';input.placeholder='Your answer';wrap.append(label,input);$('appPinQuestions').append(wrap)})};
-$('recoverAppPinBtn').onclick=async()=>{try{const account=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');if(!account)throw Error('Account recovery details are unavailable.');for(let i=0;i<3;i++){const answer=$('appPinA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');if(!await verifyCredential(answer,account.questions[i].verifier))throw Error('One or more security answers are incorrect.')}const a=$('recoveryPin').value,b=$('recoveryPin2').value;if(!/^\d{4,12}$/.test(a)||a!==b)throw Error('Enter matching PINs containing 4–12 digits.');localStorage.setItem('myDiaryPinHash',JSON.stringify(await hashPin(a)));$('appPinRecovery').classList.add('hidden');$('lockOverlay').classList.add('hidden');$('unlockPin').value='';status('pinStatus','App Lock PIN recovered successfully.','good')}catch(err){authStatus('appPinRecoveryStatus',err.message,'bad')}};
-if(localStorage.getItem('myDiaryPinHash'))$('lockOverlay').classList.remove('hidden');
-$('reminderBtn').onclick=async()=>{if(!('Notification'in window)){status('reminderStatus','Notifications are not supported in this browser.','bad');return}const perm=await Notification.requestPermission();if(perm!=='granted'){status('reminderStatus','Notification permission was not granted.','bad');return}const tm=$('reminderTime').value||'20:00';localStorage.setItem('myDiaryReminder',tm);status('reminderStatus','Reminder preference saved for '+tm+'. Open MY DIARY around that time to receive a reminder.','good')};
-function reminderCheck(){const tm=localStorage.getItem('myDiaryReminder');if(tm&&'Notification'in window&&Notification.permission==='granted'){const now=new Date(),key='myDiaryReminderShown';const todayKey=now.toISOString().slice(0,10);if(now.toTimeString().slice(0,5)>=tm&&localStorage.getItem(key)!==todayKey){new Notification('MY DIARY',{body:'Take a moment to write about your day.'});localStorage.setItem(key,todayKey)}}}reminderCheck();setInterval(reminderCheck,30000);
+$('accountMount').append($('accountPanel'));
+$('settingsMount').append($('settingsPanel'));
+$('settingsPanel').classList.remove('hidden');
+$('settingsToggle').onclick=()=>switchPage('settingsPage');
 
-function setVoicePreview(blob){if(audioObjectUrl){URL.revokeObjectURL(audioObjectUrl);audioObjectUrl=null}const player=$('voicePlayback');if(blob){audioObjectUrl=URL.createObjectURL(blob);player.src=audioObjectUrl;player.classList.remove('hidden')}else{player.removeAttribute('src');player.load();player.classList.add('hidden')}}
-$('startRecordingBtn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Audio recording is not supported by this browser. Try an updated Chrome browser.');if(mediaRecorder&&mediaRecorder.state==='recording')return;recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});recordingChunks=[];let options={};for(const type of ['audio/webm;codecs=opus','audio/mp4','audio/webm']){if(MediaRecorder.isTypeSupported(type)){options.mimeType=type;break}}mediaRecorder=new MediaRecorder(recordingStream,options);mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data)};mediaRecorder.onstop=()=>{const type=mediaRecorder.mimeType||recordingChunks[0]?.type||'audio/webm';pendingAudio=new Blob(recordingChunks,{type});removeAudio=false;setVoicePreview(pendingAudio);if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;$('startRecordingBtn').disabled=false;$('stopRecordingBtn').disabled=true;status('recordingStatus','Recording ready. Save the diary entry to keep it.','good')};mediaRecorder.start();$('startRecordingBtn').disabled=true;$('stopRecordingBtn').disabled=false;status('recordingStatus','Recording… Tap Stop recording when finished.','good')}catch(e){if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;status('recordingStatus',e.message||'Could not start recording. Check microphone permission.','bad')}};
+async function softDelete(x){x.deletedAt=Date.now();await putEntry(x)}
+async function renderTrash(){
+ const r=await new Promise((resolve,reject)=>{
+  const q=db.transaction(STORE).objectStore(STORE).getAll();
+  q.onsuccess=()=>resolve(q.result.filter(x=>x.deletedAt));q.onerror=()=>reject(q.error);
+ });
+ $('trashEntries').innerHTML='';
+ if(!r.length){$('trashEntries').textContent='Recycle Bin is empty.';return}
+ r.sort((a,b)=>b.deletedAt-a.deletedAt).forEach(x=>{
+  const d=document.createElement('div');d.className='featureCard';
+  const t=document.createElement('b');t.textContent=x.title||'Untitled';
+  const restore=document.createElement('button');restore.textContent='Restore';
+  restore.onclick=async()=>{delete x.deletedAt;await putEntry(x);await render();renderTrash()};
+  const del=document.createElement('button');del.textContent='Delete forever';del.className='danger';
+  del.onclick=async()=>{if(confirm('Permanently delete this entry?')){await deleteEntry(x.id);renderTrash()}};
+  d.append(t,document.createElement('br'),restore,del);$('trashEntries').append(d);
+ });
+}
+async function renderCalendar(){
+ const m=$('calendarMonth');if(!m.value)m.value=today().slice(0,7);
+ const entries=await allEntries(),items=entries.filter(x=>String(x.date||'').startsWith(m.value));
+ $('calendarResults').innerHTML='';
+ if(!items.length){$('calendarResults').textContent='No entries for this month.';return}
+ items.forEach(x=>{const d=document.createElement('div');d.className='featureCard';d.textContent=x.date+' · '+(x.mood||'')+' · '+(x.title||'Untitled');$('calendarResults').append(d)});
+}
+$('calendarMonth').addEventListener('change',renderCalendar);
+
+async function renderMood(){
+ const a=await allEntries(),counts={};
+ a.forEach(x=>counts[x.mood]=(counts[x.mood]||0)+1);
+ $('moodSummary').innerHTML='';
+ Object.entries(counts).forEach(([m,n])=>{const p=document.createElement('p');p.textContent=m+': '+n+' entr'+(n===1?'y':'ies');$('moodSummary').append(p)});
+ if(!a.length)$('moodSummary').textContent='Save entries with moods to see your mood summary.';
+}
+async function refreshStorage(){
+ try{
+  const a=await allEntries();
+  const bytes=new Blob([JSON.stringify(a.map(x=>({...x,audio:x.audio?{size:x.audio.size,type:x.audio.type}:null})))]).size+a.reduce((n,x)=>n+(x.audio&&x.audio.size||0),0);
+  $('storageInfo').textContent=a.length+' active entries · approximately '+(bytes/1024).toFixed(1)+' KB of entry data. Browser storage estimates may vary.';
+ }catch{$('storageInfo').textContent='Storage information unavailable.'}
+}
+$('refreshStorageBtn').onclick=refreshStorage;
+$('exportTextBtn').onclick=async()=>{
+ const a=await allEntries();
+ const txt=a.map(x=>x.date+' | '+(x.mood||'')+'\n'+(x.title||'Untitled')+'\n'+(x.body||'')+'\n'+(x.audio?'[Voice recording attached]':'')+'\n').join('\n---\n');
+ download(new Blob([txt],{type:'text/plain'}),'MY_DIARY_entries.txt');
+};
+$('exportPdfBtn').onclick=async()=>{
+ const a=await allEntries(),w=window.open('','_blank');
+ if(!w){alert('Allow pop-ups to print or save as PDF.');return}
+ w.document.write('<title>MY DIARY export</title><h1>MY DIARY</h1>'+a.map(x=>'<article><h2>'+escapeHtml(x.title||'Untitled')+'</h2><small>'+escapeHtml(x.date+' · '+(x.mood||''))+'</small><p>'+escapeHtml(x.body||'').replace(/\n/g,'<br>')+'</p></article>').join('<hr>'));
+ w.document.close();w.focus();w.print();
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function hashPin(pin){return makeCredential('MY_DIARY_LOCAL_PIN:'+pin)}
+$('setPinBtn').onclick=async()=>{
+ const pin=$('pinSet').value;
+ if(!/^\d{4,12}$/.test(pin)){status('pinStatus','Enter 4 to 12 digits.','bad');return}
+ try{localStorage.setItem('myDiaryPinHash',JSON.stringify(await hashPin(pin)));status('pinStatus','PIN lock enabled on this device.','good');$('pinSet').value='';clearAttempts(PIN_ATTEMPT_KEY)}
+ catch{status('pinStatus','Could not set PIN.','bad')}
+};
+$('removePinBtn').onclick=()=>{localStorage.removeItem('myDiaryPinHash');status('pinStatus','PIN lock removed.','good');clearAttempts(PIN_ATTEMPT_KEY)};
+$('unlockBtn').onclick=async()=>{
+ if(isLockedOut(PIN_ATTEMPT_KEY)){status('unlockStatus','Too many attempts. Try again in '+Math.ceil(remainingLockMs(PIN_ATTEMPT_KEY)/1000)+' seconds.','bad');return}
+ const stored=localStorage.getItem('myDiaryPinHash'),pin=$('unlockPin').value;
+ let ok=false;
+ try{
+  const rec=safeJSONParse(stored);
+  if(rec&&rec.salt&&rec.hash)ok=await verifyCredential('MY_DIARY_LOCAL_PIN:'+pin,rec);
+  else if(stored){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('MY_DIARY_LOCAL_PIN:'+pin));ok=stored===bytesHex(new Uint8Array(b))}
+ }catch{ok=false}
+ if(ok){clearAttempts(PIN_ATTEMPT_KEY);$('lockOverlay').classList.add('hidden');$('unlockPin').value='';status('unlockStatus','')}
+ else{const delay=recordFailedAttempt(PIN_ATTEMPT_KEY);status('unlockStatus','Incorrect PIN.'+(delay?' Wait '+Math.ceil(delay/1000)+'s before trying again.':''),'bad')}
+};
+$('forgotAppPinBtn').onclick=()=>{
+ const account=safeJSONParse(localStorage.getItem(ACCOUNT_KEY));
+ if(!account){status('unlockStatus','Create an account and security questions first.','bad');return}
+ $('appPinRecovery').classList.remove('hidden');$('appPinQuestions').innerHTML='';
+ account.questions.forEach((item,i)=>{
+  const wrap=document.createElement('div');wrap.className='authQuestion';
+  const label=document.createElement('label');label.textContent=securityQuestions[item.q]||'Security question';
+  const input=document.createElement('input');input.id='appPinA'+i;input.autocomplete='off';input.placeholder='Your answer';
+  wrap.append(label,input);$('appPinQuestions').append(wrap);
+ });
+};
+$('recoverAppPinBtn').onclick=async()=>{
+ try{
+  const account=safeJSONParse(localStorage.getItem(ACCOUNT_KEY));
+  if(!account)throw new Error('Account recovery details are unavailable.');
+  for(let i=0;i<3;i++){
+   const answer=$('appPinA'+i).value.trim().toLowerCase().replace(/\s+/g,' ');
+   if(!await verifyCredential(answer,account.questions[i].verifier))throw new Error('One or more security answers are incorrect.');
+  }
+  const a=$('recoveryPin').value,b=$('recoveryPin2').value;
+  if(!/^\d{4,12}$/.test(a)||a!==b)throw new Error('Enter matching PINs containing 4–12 digits.');
+  localStorage.setItem('myDiaryPinHash',JSON.stringify(await hashPin(a)));
+  $('appPinRecovery').classList.add('hidden');$('lockOverlay').classList.add('hidden');$('unlockPin').value='';
+  clearAttempts(PIN_ATTEMPT_KEY);status('pinStatus','App Lock PIN recovered successfully.','good');
+ }catch(err){status('appPinRecoveryStatus',err.message,'bad')}
+};
+if(localStorage.getItem('myDiaryPinHash'))$('lockOverlay').classList.remove('hidden');
+
+$('reminderBtn').onclick=async()=>{
+ if(!('Notification'in window)){status('reminderStatus','Notifications are not supported in this browser.','bad');return}
+ const perm=await Notification.requestPermission();
+ if(perm!=='granted'){status('reminderStatus','Notification permission was not granted.','bad');return}
+ const tm=$('reminderTime').value||'20:00';localStorage.setItem('myDiaryReminder',tm);
+ status('reminderStatus','Reminder preference saved for '+tm+'. Open MY DIARY around that time to receive a reminder.','good');
+};
+function reminderCheck(){
+ const tm=localStorage.getItem('myDiaryReminder');
+ if(tm&&'Notification'in window&&Notification.permission==='granted'){
+  const now=new Date(),key='myDiaryReminderShown',todayKey=today();
+  if(now.toTimeString().slice(0,5)>=tm&&localStorage.getItem(key)!==todayKey){
+   try{new Notification('MY DIARY',{body:'Take a moment to write about your day.'})}catch{}
+   localStorage.setItem(key,todayKey);
+  }
+ }
+}
+reminderCheck();setInterval(reminderCheck,30000);
+
+function setVoicePreview(blob){
+ if(audioObjectUrl){URL.revokeObjectURL(audioObjectUrl);audioObjectUrl=null}
+ const player=$('voicePlayback');
+ if(blob){audioObjectUrl=URL.createObjectURL(blob);player.src=audioObjectUrl;player.classList.remove('hidden')}
+ else{player.removeAttribute('src');player.load();player.classList.add('hidden')}
+}
+$('startRecordingBtn').onclick=async()=>{
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Audio recording is not supported by this browser. Try an updated Chrome browser.');
+  if(mediaRecorder&&mediaRecorder.state==='recording')return;
+  recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  recordingChunks=[];discardRecording=false;
+  let options={};
+  for(const type of ['audio/webm;codecs=opus','audio/mp4','audio/webm']){if(MediaRecorder.isTypeSupported(type)){options.mimeType=type;break}}
+  mediaRecorder=new MediaRecorder(recordingStream,options);
+  const recorder=mediaRecorder;
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data)};
+  recorder.onstop=()=>{
+   const type=recorder.mimeType||(recordingChunks[0]&&recordingChunks[0].type)||'audio/webm';
+   if(!discardRecording){
+    pendingAudio=new Blob(recordingChunks,{type});removeAudio=false;setVoicePreview(pendingAudio);
+    status('recordingStatus','Recording ready. Save the diary entry to keep it.','good');
+   }else{recordingChunks=[];status('recordingStatus','Recording discarded.','good')}
+   if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());
+   recordingStream=null;$('startRecordingBtn').disabled=false;$('stopRecordingBtn').disabled=true;
+   discardRecording=false;
+  };
+  recorder.start();$('startRecordingBtn').disabled=true;$('stopRecordingBtn').disabled=false;
+  status('recordingStatus','Recording… Tap Stop recording when finished.','good');
+ }catch(e){
+  if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());
+  recordingStream=null;status('recordingStatus',e.message||'Could not start recording. Check microphone permission.','bad');
+ }
+};
 $('stopRecordingBtn').onclick=()=>{if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop()};
-$('removeVoiceBtn').onclick=()=>{pendingAudio=null;removeAudio=true;setVoicePreview(null);status('recordingStatus','Recording removed from this entry. Save the entry to apply the change.','good')};
-$('speakToWriteBtn').onclick=()=>{const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){status('speechStatus','Speech-to-text is not supported in this browser. You can still record your voice.','bad');return}if(speechRecognition){try{speechRecognition.stop()}catch{}speechRecognition=null}try{speechRecognition=new SpeechRecognition();speechRecognition.lang=$('speechLanguage').value;speechRecognition.continuous=true;speechRecognition.interimResults=true;$('speakToWriteBtn').disabled=true;status('speechStatus','Listening… Speak now.','good');speechRecognition.onresult=e=>{let finalText='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript+' '}if(finalText){const ta=$('entryBody'),start=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.slice(0,start)+(start&&ta.value[start-1]!==' '?' ':'')+finalText+ta.value.slice(end);ta.focus();ta.selectionStart=ta.selectionEnd=start+finalText.length+1}};speechRecognition.onerror=e=>status('speechStatus','Speech recognition: '+(e.error||'unavailable')+'. Try again or type your entry.','bad');speechRecognition.onend=()=>{$('speakToWriteBtn').disabled=false;if($('speechStatus').textContent.startsWith('Listening'))status('speechStatus','Speech session ended. Review your text before saving.','good')};speechRecognition.start()}catch(e){$('speakToWriteBtn').disabled=false;status('speechStatus','Could not start speech recognition. Check browser support and microphone permission.','bad')}};
+$('removeVoiceBtn').onclick=()=>{
+ pendingAudio=null;removeAudio=true;setVoicePreview(null);
+ status('recordingStatus','Recording removed from this entry. Save the entry to apply the change.','good');
+};
+
+/* Speech-to-text */
+function stopSpeechRecognition(){
+ const current=speechRecognition;speechRecognition=null;speechActive=false;
+ if(current){try{current.stop()}catch{}}
+ $('speakToWriteBtn').disabled=false;$('stopSpeechBtn').disabled=true;
+}
+$('stopSpeechBtn').onclick=()=>{stopSpeechRecognition();status('speechStatus','Listening stopped. Review the text before saving.','good')};
+$('speakToWriteBtn').onclick=()=>{
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){status('speechStatus','Speech-to-text is not supported in this browser. You can still type or record your voice.','bad');return}
+ if(speechActive){stopSpeechRecognition();status('speechStatus','Listening stopped.','good');return}
+ try{
+  const recognition=new SpeechRecognition();
+  speechRecognition=recognition;
+  recognition.lang=$('speechLanguage').value||'en-US';
+  recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;
+  speechActive=true;$('speakToWriteBtn').disabled=true;$('stopSpeechBtn').disabled=false;
+  status('speechStatus','Listening… Speak now. Words appear at the cursor.','good');
+  recognition.onresult=e=>{
+   if(speechRecognition!==recognition)return;
+   const ta=$('entryBody');let finalChunk='',interim='';
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    const transcript=e.results[i][0].transcript;
+    if(e.results[i].isFinal)finalChunk+=transcript;else interim+=transcript;
+   }
+   if(finalChunk){
+    const start=ta.selectionStart,end=ta.selectionEnd,before=ta.value.slice(0,start),after=ta.value.slice(end);
+    const needsSpace=before.length&&!/\s$/.test(before)&&!/^\s/.test(finalChunk);
+    const insert=(needsSpace?' ':'')+finalChunk+(/\s$/.test(finalChunk)?'':' ');
+    ta.value=before+insert+after;const pos=start+insert.length;
+    ta.focus();ta.selectionStart=ta.selectionEnd=pos;
+    status('speechStatus','Listening… (added text)','good');
+   }else if(interim)status('speechStatus','Hearing: '+interim,'good');
+  };
+  recognition.onerror=e=>{
+   if(speechRecognition!==recognition)return;
+   const map={'no-speech':'No speech detected. Try again.','audio-capture':'Microphone not available. Check permission.','not-allowed':'Microphone permission denied.','network':'Network error (some languages need a connection).','aborted':'Listening cancelled.','service-not-allowed':'Speech service not allowed in this browser.'};
+   status('speechStatus',map[e.error]||('Speech error: '+e.error),'bad');
+   stopSpeechRecognition();
+  };
+  recognition.onend=()=>{
+   if(speechRecognition!==recognition)return;
+   if(speechActive){
+    try{recognition.start()}catch{stopSpeechRecognition();status('speechStatus','Speech session ended. Review your text before saving.','good')}
+   }else{$('speakToWriteBtn').disabled=false;$('stopSpeechBtn').disabled=true}
+  };
+  recognition.start();
+ }catch(e){stopSpeechRecognition();status('speechStatus','Could not start speech recognition. Check browser support and microphone permission.','bad')}
+};
+
+/* Text-to-speech */
+let ttsUtterance=null;
+function populateVoices(){
+ const sel=$('ttsVoice');if(!sel||!window.speechSynthesis)return;
+ const voices=speechSynthesis.getVoices(),current=sel.value;
+ sel.innerHTML='';
+ if(!voices.length){sel.innerHTML='<option value="">No voices available yet</option>';return}
+ const preferred=voices.slice().sort((a,b)=>{
+  const score=v=>{let s=0;if(/en[-_]NG|en[-_]GB|en[-_]US|en[-_]AU/i.test(v.lang))s+=10;if(/nigeria|english/i.test(v.name))s+=5;if(v.default)s+=2;return s};
+  return score(b)-score(a);
+ });
+ preferred.forEach(v=>{
+  const opt=document.createElement('option');
+  opt.value=v.voiceURI||v.name;
+  opt.textContent=v.name+' ('+v.lang+')'+(v.default?' · default':'');
+  sel.append(opt);
+ });
+ if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;
+ else if(sel.options.length)sel.selectedIndex=0;
+}
+function getSelectedVoice(){
+ if(!window.speechSynthesis)return null;
+ const voices=speechSynthesis.getVoices(),selected=$('ttsVoice').value;
+ return voices.find(v=>(v.voiceURI||v.name)===selected)||(voices.find(v=>v.default)||voices[0]||null);
+}
+function stopTTS(clearStatus=true){
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ ttsUtterance=null;
+ $('ttsPlayBtn').disabled=false;$('ttsPauseBtn').disabled=true;$('ttsResumeBtn').disabled=true;$('ttsStopBtn').disabled=true;
+ if(clearStatus)status('ttsStatus','');
+}
+function playTTS(){
+ if(!window.speechSynthesis){status('ttsStatus','Text-to-speech is not supported in this browser.','bad');return}
+ const title=$('entryTitle').value.trim(),body=$('entryBody').value.trim();
+ const text=(title?'Title: '+title+'. ':'')+body;
+ if(!text){status('ttsStatus','Nothing to read. Write an entry first.','bad');return}
+ stopTTS();
+ const utterance=new SpeechSynthesisUtterance(text);
+ ttsUtterance=utterance;
+ const voice=getSelectedVoice();if(voice)utterance.voice=voice;
+ utterance.rate=parseFloat($('ttsRate').value)||1;utterance.pitch=1;
+ utterance.onstart=()=>{
+  if(ttsUtterance!==utterance)return;
+  status('ttsStatus','Reading aloud…','good');
+  $('ttsPlayBtn').disabled=true;$('ttsPauseBtn').disabled=false;$('ttsResumeBtn').disabled=true;$('ttsStopBtn').disabled=false;
+ };
+ utterance.onend=()=>{
+  if(ttsUtterance!==utterance)return;
+  stopTTS(false);status('ttsStatus','Finished reading.','good');
+ };
+ utterance.onerror=e=>{
+  if(ttsUtterance!==utterance)return;
+  if(e.error!=='canceled'&&e.error!=='interrupted')status('ttsStatus','Speech error: '+(e.error||'unknown'),'bad');
+  stopTTS(false);
+ };
+ speechSynthesis.speak(utterance);
+}
+$('ttsPlayBtn').onclick=playTTS;
+$('ttsPauseBtn').onclick=()=>{
+ if(window.speechSynthesis&&speechSynthesis.speaking&&!speechSynthesis.paused){
+  speechSynthesis.pause();$('ttsPauseBtn').disabled=true;$('ttsResumeBtn').disabled=false;status('ttsStatus','Paused.','good');
+ }
+};
+$('ttsResumeBtn').onclick=()=>{
+ if(window.speechSynthesis&&speechSynthesis.paused){
+  speechSynthesis.resume();$('ttsPauseBtn').disabled=false;$('ttsResumeBtn').disabled=true;status('ttsStatus','Reading aloud…','good');
+ }
+};
+$('ttsStopBtn').onclick=()=>{stopTTS();status('ttsStatus','Stopped.','good')};
+if(window.speechSynthesis){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;setTimeout(populateVoices,300);setTimeout(populateVoices,1000)}
+
+/* Backup status */
+const LAST_BACKUP_KEY='myDiaryLastBackupAt';
+function getLastBackupTime(){const v=localStorage.getItem(LAST_BACKUP_KEY);return v?parseInt(v,10):0}
+function setLastBackupTime(){localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()))}
+function updateBackupStatusUI(){
+ const el=$('backupLastInfo');if(!el)return;
+ const t=getLastBackupTime();
+ if(!t){el.textContent='No encrypted backup recorded yet on this device. Export a backup soon so you can recover your diary if this device is lost or cleared.';return}
+ const days=Math.floor((Date.now()-t)/(24*60*60*1000));
+ let msg='Last backup export initiated: '+new Date(t).toLocaleString()+' ('+days+' day'+(days===1?'':'s')+' ago).';
+ if(days>=30)msg+=' It has been 30+ days — strongly recommended to create a fresh backup.';
+ else if(days>=14)msg+=' It has been 14+ days — consider exporting a new backup.';
+ else if(days>=7)msg+=' It has been 7+ days — a new backup is recommended.';
+ else msg+=' Backup export is recent.';
+ el.textContent=msg;
+}
+function checkBackupReminder(){
+ const t=getLastBackupTime(),days=t?Math.floor((Date.now()-t)/(24*60*60*1000)):999;
+ const thresholds=[7,14,30],key='myDiaryBackupReminderShown';
+ const shown=safeJSONParse(localStorage.getItem(key),{}),todayKey=today();
+ for(const th of thresholds){
+  if(days>=th&&shown[th]!==todayKey){
+   const body=th===30?'It has been 30+ days since your last encrypted backup. Export a fresh backup to protect your memories.':'It has been '+th+'+ days since your last encrypted backup. Consider exporting a new one.';
+   if('Notification'in window&&Notification.permission==='granted'){try{new Notification('MY DIARY – Backup reminder',{body})}catch{}}
+   status('backupStatus',body,'bad');shown[th]=todayKey;localStorage.setItem(key,JSON.stringify(shown));break;
+  }
+ }
+ updateBackupStatusUI();
+}
+
 const themes={gold:['#17120d','#b8862d'],pink:['#4b1234','#d94f91'],green:['#08291d','#287a48'],sunset:['#5b1d4c','#e88742'],lavender:['#24143f','#8055b8'],white:['#e9edf5','#ffffff'],roseGold:['#3d2026','#bd806e']};
-function setTheme(name,save=true){const t=themes[name]||themes.lavender;document.documentElement.style.setProperty('--bg',t[0]);document.documentElement.style.setProperty('--accent',t[1]);document.body.style.background='linear-gradient(180deg,rgba(8,8,35,.25),rgba(8,8,35,.78)),linear-gradient(135deg,'+t[0]+','+t[1]+')';if(name==='white'){document.documentElement.style.setProperty('--panel','rgba(255,255,255,.96)');document.documentElement.style.setProperty('--text','#24213c');document.documentElement.style.setProperty('--muted','#625d75')}else{document.documentElement.style.setProperty('--panel','rgba(30,22,13,.94)');document.documentElement.style.setProperty('--text','#fff8e9');document.documentElement.style.setProperty('--muted','#d8c6a5')}if(save)localStorage.setItem('myDiaryTheme',name)}
-function applyWriting(){const ta=$('entryBody');ta.style.fontFamily=$('fontChoice').value;ta.style.fontSize=$('fontSize').value+'px';ta.style.lineHeight=$('lineSpacing').value;ta.style.color=$('textColor').value;localStorage.setItem('myDiaryWriting',JSON.stringify({font:$('fontChoice').value,size:$('fontSize').value,spacing:$('lineSpacing').value,color:$('textColor').value,paper:ta.style.backgroundColor||'#f5edff'}))}
-function wrapSelection(before,after){const ta=$('entryBody'),a=ta.selectionStart,b=ta.selectionEnd,v=ta.value;ta.value=v.slice(0,a)+before+v.slice(a,b)+after+v.slice(b);ta.focus();ta.setSelectionRange(a+before.length,b+before.length)}
-$('boldBtn').onclick=()=>wrapSelection('**','**');$('italicBtn').onclick=()=>wrapSelection('_','_');$('underlineBtn').onclick=()=>wrapSelection('<u>','</u>');$('clearFormatBtn').onclick=()=>{ $('entryBody').style.fontWeight='normal';$('entryBody').style.fontStyle='normal';$('entryBody').style.textDecoration='none'};
+function setTheme(name,save=true){
+ const t=themes[name]||themes.lavender;
+ document.documentElement.style.setProperty('--bg',t[0]);document.documentElement.style.setProperty('--accent',t[1]);
+ document.body.style.background='linear-gradient(180deg,rgba(8,8,35,.25),rgba(8,8,35,.78)),linear-gradient(135deg,'+t[0]+','+t[1]+')';
+ if(name==='white'){
+  document.documentElement.style.setProperty('--panel','rgba(255,255,255,.96)');
+  document.documentElement.style.setProperty('--text','#24213c');document.documentElement.style.setProperty('--muted','#625d75');
+ }else{
+  document.documentElement.style.setProperty('--panel','rgba(30,22,13,.94)');
+  document.documentElement.style.setProperty('--text','#fff8e9');document.documentElement.style.setProperty('--muted','#d8c6a5');
+ }
+ if(save)localStorage.setItem('myDiaryTheme',name);
+}
+function applyWriting(){
+ const ta=$('entryBody');
+ ta.style.fontFamily=$('fontChoice').value;ta.style.fontSize=$('fontSize').value+'px';
+ ta.style.lineHeight=$('lineSpacing').value;ta.style.color=$('textColor').value;
+ localStorage.setItem('myDiaryWriting',JSON.stringify({font:$('fontChoice').value,size:$('fontSize').value,spacing:$('lineSpacing').value,color:$('textColor').value,paper:ta.style.backgroundColor||'#f5edff'}));
+}
+function wrapSelection(before,after){
+ const ta=$('entryBody'),a=ta.selectionStart,b=ta.selectionEnd,v=ta.value;
+ ta.value=v.slice(0,a)+before+v.slice(a,b)+after+v.slice(b);
+ ta.focus();ta.setSelectionRange(a+before.length,b+before.length);
+}
+$('boldBtn').onclick=()=>wrapSelection('**','**');
+$('italicBtn').onclick=()=>wrapSelection('_','_');
+$('underlineBtn').onclick=()=>wrapSelection('<u>','</u>');
+$('clearFormatBtn').onclick=()=>{$('entryBody').style.fontWeight='normal';$('entryBody').style.fontStyle='normal';$('entryBody').style.textDecoration='none'};
 ['fontChoice','fontSize','lineSpacing','textColor'].forEach(id=>$(id).addEventListener('change',applyWriting));
 document.querySelectorAll('#paperSwatches .swatch').forEach(b=>b.onclick=()=>{$('entryBody').style.backgroundColor=b.dataset.color;applyWriting()});
 document.querySelectorAll('.themeChoice').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-$('settingsToggle').onclick=()=>switchPage('settingsPage');
 $('saveBtn').onclick=save;$('clearBtn').onclick=clearForm;$('search').oninput=render;
-$('exportBtn').onclick=async()=>{try{download(await encryptBackup(),BACKUP_NAME);status('backupStatus','Encrypted backup file created. Keep it somewhere safe.','good')}catch(e){status('backupStatus',e.message,'bad')}};
-$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const obj=await decryptBackup(f);if(!confirm('Import '+obj.entries.length+' entries?'))return;for(const x of obj.entries)await putEntry(x);await render();status('backupStatus','Backup imported successfully.','good')}catch(err){status('backupStatus','Import failed: '+err.message,'bad')}e.target.value=''};
-try{const saved=JSON.parse(localStorage.getItem('myDiaryWriting')||'null');if(saved){$('fontChoice').value=saved.font;$('fontSize').value=saved.size;$('lineSpacing').value=saved.spacing;$('textColor').value=saved.color;$('entryBody').style.backgroundColor=saved.paper}setTheme(localStorage.getItem('myDiaryTheme')||'gold',false);applyWriting()}catch{}
-(async()=>{try{if(!window.indexedDB||!crypto.subtle)throw Error('This browser needs IndexedDB and secure Web Crypto support. Open the hosted HTTPS version.');db=await openDB();$('entryDate').value=today();await render();await renderTrash();await renderMood();await refreshStorage();status('saveStatus','Ready. Entries are stored locally on this device.','good')}catch(e){status('saveStatus',e.message,'bad')}})();
-</script>
 
-<script>
-// MY DIARY PWA installation and offline support.
-(() => {
-  const installBtn = document.getElementById('installAppBtn');
-  let deferredPrompt = null;
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+$('exportBtn').onclick=async()=>{
+ try{
+  download(await encryptBackup(),BACKUP_NAME);
+  setLastBackupTime();updateBackupStatusUI();
+  status('backupStatus','Encrypted backup export started. Keep the downloaded file somewhere safe.','good');
+ }catch(e){status('backupStatus',e.message,'bad')}
+};
+$('importFile').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return;
+  const obj=await decryptBackup(f);
+  if(!confirm('Import '+obj.entries.length+' entries? Existing entries with matching IDs will be updated.'))return;
+  for(const x of obj.entries)await putEntry(x);
+  await render();status('backupStatus','Backup imported successfully.','good');
+ }catch(err){status('backupStatus','Import failed: '+err.message,'bad')}
+ e.target.value='';
+};
 
-  if (installBtn) {
-    if (isStandalone) {
-      installBtn.textContent = 'MY DIARY Installed';
-      installBtn.disabled = true;
-    }
+try{
+ const saved=safeJSONParse(localStorage.getItem('myDiaryWriting'));
+ if(saved){
+  $('fontChoice').value=saved.font||'Georgia,serif';$('fontSize').value=saved.size||'18';
+  $('lineSpacing').value=saved.spacing||'1.55';$('textColor').value=saved.color||'#24133f';
+  if(saved.paper)$('entryBody').style.backgroundColor=saved.paper;
+ }
+ setTheme(localStorage.getItem('myDiaryTheme')||'gold',false);applyWriting();
+}catch{}
 
-    window.addEventListener('beforeinstallprompt', (event) => {
-      event.preventDefault();
-      deferredPrompt = event;
-      installBtn.hidden = false;
-      installBtn.disabled = false;
-      installBtn.textContent = '📲 Install MY DIARY';
-    });
+/* Privacy overlay */
+const privacyOverlay=$('privacyOverlay');
+function showPrivacyScreen(){
+ if(sessionStorage.getItem('myDiaryAuthenticated')==='yes'&&$('authGate').classList.contains('hidden'))privacyOverlay.classList.add('visible');
+}
+function hidePrivacyScreen(){privacyOverlay.classList.remove('visible')}
+privacyOverlay.addEventListener('click',hidePrivacyScreen);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')showPrivacyScreen()});
+window.addEventListener('pagehide',showPrivacyScreen);
 
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) {
-        alert('To install, open the browser menu. In Chrome choose Install app or Add to Home screen. On iPhone, use Safari Share, then Add to Home Screen.');
-        return;
-      }
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      installBtn.textContent = 'MY DIARY Installed';
-      installBtn.disabled = true;
-    });
-  }
-
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/service-worker.js')
-        .catch(error => console.error('MY DIARY offline setup failed:', error));
-    });
-  }
+/* Start the database */
+(async()=>{
+ try{
+  if(!window.indexedDB||!crypto.subtle)throw new Error('This browser needs IndexedDB and secure Web Crypto support. Open the hosted HTTPS version.');
+  db=await openDB();
+  $('entryDate').value=today();
+  await render();await renderTrash();await renderMood();await refreshStorage();
+  updateBackupStatusUI();checkBackupReminder();
+  status('saveStatus','Ready. Entries are stored locally on this device.','good');
+ }catch(e){status('saveStatus',e.message,'bad')}
 })();
 </script>
 
-</body></html>
+<script>
+(()=>{
+ const installBtn=document.getElementById('installAppBtn');
+ let deferredPrompt=null;
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(installBtn){
+  if(isStandalone){installBtn.textContent='MY DIARY Installed';installBtn.disabled=true}
+  window.addEventListener('beforeinstallprompt',event=>{
+   event.preventDefault();deferredPrompt=event;installBtn.hidden=false;installBtn.disabled=false;installBtn.textContent='📲 Install MY DIARY';
+  });
+  installBtn.addEventListener('click',async()=>{
+   if(!deferredPrompt){alert('To install, open the browser menu. In Chrome choose Install app or Add to Home screen. On iPhone, use Safari Share, then Add to Home Screen.');return}
+   deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;
+  });
+  window.addEventListener('appinstalled',()=>{installBtn.textContent='MY DIARY Installed';installBtn.disabled=true});
+ }
+ if('serviceWorker'in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(error=>console.error('MY DIARY offline setup failed:',error)));
+ }
+})();
+</script>
+</body>
+</html>
